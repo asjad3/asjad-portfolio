@@ -18,10 +18,6 @@ Contact: h.asjad.abbas@gmail.com · GitHub https://github.com/asjad3 · LinkedIn
 
 AI Sheets is the spreadsheet agent in Chatly. You describe the workbook you need, such as a budget, an expense report or an event tracker, and it builds several sheets with working formulas, pivot tables and charts. Asjad was the feature lead from the first prototype to launch. He ran the evaluation of spreadsheet engines and chose the one the team licensed instead of building its own, defined and validated the first version (one prompt in, a complete multi-sheet workbook out), and took the feature from prototype to production. Live at https://chatly.ai/agent/sheets.
 
-## Gallerist (https://www.asjad.codes/work/gallerist)
-
-Gallerist is a free, browser-based editor for Product Hunt gallery images. Instead of a blank canvas it starts from seven slide layouts: The Hook, The Evidence, The Trio, The Number, The Praise, The Turn and The Invitation. It has eight colourways (Gesso, Porcelain, Butter, Sandstone, Ultramarine, Verdigris, Mulberry and Ink), six paper finishes and four type pairings, and exports PNGs at 1270 × 760, Product Hunt's gallery size, at twice the resolution. No account, no watermark. https://galleristapp.vercel.app
-
 ## More projects
 
 At work, as an associate product manager at ImagineArt:

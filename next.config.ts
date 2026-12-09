@@ -27,8 +27,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    // timefork was taken off the site on 2026-12-09
-    return [{ source: "/work/timefork", destination: "/", permanent: true }];
+    // timefork and Gallerist were taken off the site on 2026-12-09
+    return [
+      { source: "/work/timefork", destination: "/", permanent: true },
+      { source: "/work/gallerist", destination: "/", permanent: true },
+    ];
   },
   async rewrites() {
     return [

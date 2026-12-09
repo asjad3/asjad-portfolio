@@ -52,7 +52,6 @@ const structuredData = {
       name: "Selected work",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "AI Sheets", url: `${site.url}/work/ai-sheets` },
-        { "@type": "ListItem", position: 2, name: "Gallerist", url: `${site.url}/work/gallerist` },
       ],
     },
   ],
