@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectPage } from "@/components/ProjectPage";
-import { SheetsDrawing, SheetsShot } from "@/content/figures";
+import { SheetsShot } from "@/content/figures";
 import { personId, site } from "@/lib/site";
 
 const description =
@@ -62,7 +62,6 @@ export default function Page() {
         <li>Defined and validated the first version: one prompt in, a complete multi-sheet workbook out.</li>
         <li>Took the feature from prototype to production.</li>
       </ul>
-      <SheetsDrawing />
     </ProjectPage>
   );
 }

@@ -36,11 +36,18 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
-export const viewport: Viewport = { themeColor: "#fbfbfa", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1d1f" },
+  ],
+  colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
+};
 
-// Before paint: turns on motion unless the visitor prefers reduced motion or saves data. If the app never
-// hydrates, the drawings are finished after 2.5 s so nothing stays hidden.
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');var c=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData))d.classList.add('motion');setTimeout(function(){if(d.classList.contains('hydrated'))return;var q=function(s,k){document.querySelectorAll(s).forEach(function(e){k.forEach(function(x){e.classList.add(x)})})};q('[data-living]',['drawn','done','still'])},2500)})()`;
+// Before paint: turns on motion unless the visitor prefers reduced motion or saves data.
+const boot = `(function(){var d=document.documentElement;var c=navigator.connection;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData))d.classList.add('motion')})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

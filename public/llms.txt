@@ -1,6 +1,6 @@
 # Asjad Abbas
 
-> Asjad Abbas (Hussain Asjad Abbas) is an associate product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, ran the launch of Campaign Director, grew the Imagine Computer skills library, and contributes to open-source developer tools.
+> Asjad Abbas (Hussain Asjad Abbas) is an associate product manager at ImagineArt. He led AI Sheets and the AI Trip Planner, ran the launch of Campaign Director, grew the Imagine Computer skills library, and contributes to open-source developer tools.
 
 - Website: https://www.asjad.codes
 - Email: h.asjad.abbas@gmail.com
