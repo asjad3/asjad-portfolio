@@ -5,12 +5,6 @@ import { CopyEmail } from "@/components/CopyEmail";
 import { site } from "@/lib/site";
 
 function Name({ row }: { row: Row }) {
-  if (row.egg)
-    return (
-      <button type="button" className="ix-name ix-link ix-egg" data-egg={row.egg}>
-        {row.name}
-      </button>
-    );
   if (!row.href) return <span className="ix-name">{row.name}</span>;
   if (row.href.startsWith("http"))
     return (
@@ -51,7 +45,7 @@ export function Index() {
       {groups.map((g, i) => (
         <section key={g.id} id={g.id} className="ix-group" aria-labelledby={`${g.id}-h`} style={{ ["--i" as string]: i + 1 }}>
           <h2 id={`${g.id}-h`}>{g.label}</h2>
-          <ul>
+          <ul className={g.compact ? "compact" : undefined}>
             {g.rows.map((r) => (
               <li key={r.name}>
                 <Name row={r} />

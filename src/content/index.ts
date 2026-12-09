@@ -3,13 +3,12 @@
 export type Row = {
   name: string;
   href?: string;
-  /** An easter egg the row's name triggers, handled in components/Eggs.tsx. */
-  egg?: "sheet" | "keys";
   note: string;
   meta?: string;
 };
 
-export type Group = { id: string; label: string; rows: Row[] };
+/** compact groups put the note on the same line as the name on wide screens */
+export type Group = { id: string; label: string; rows: Row[]; compact?: boolean };
 
 export const groups: Group[] = [
   {
@@ -50,31 +49,32 @@ export const groups: Group[] = [
   {
     id: "open-source",
     label: "Open source",
+    compact: true,
     rows: [
       {
         name: "vercel/turborepo",
         href: "/work/open-source#turborepo",
-        note: "Git hashing keeps working for task inputs outside the repository.",
+        note: "Git hashing for task inputs outside the repo.",
       },
       {
         name: "microsoft/markitdown",
         href: "/work/open-source#markitdown",
-        note: "Pipes and line breaks survive CSV-to-Markdown conversion.",
+        note: "Pipes and line breaks survive CSV tables.",
       },
       {
         name: "cjpais/Handy",
         href: "/work/open-source#handy",
-        note: "The microphone stream recovers after the capture worker dies.",
+        note: "The mic recovers when its capture worker dies.",
       },
       {
         name: "run-llama/llama_index",
         href: "/work/open-source#llama-index",
-        note: "Claude Opus 4.6 context window corrected to 1M tokens.",
+        note: "Opus 4.6 context window corrected to 1M.",
       },
       {
         name: "anomalyco/models.dev",
         href: "/work/open-source#models-dev",
-        note: "Temperature dropped from Claude models that reject sampling parameters.",
+        note: "No temperature on models that reject it.",
       },
     ],
   },
@@ -102,19 +102,11 @@ export const groups: Group[] = [
   {
     id: "experience",
     label: "Experience",
+    compact: true,
     rows: [
       { name: "ImagineArt", href: "https://www.imagine.art", note: "Associate product manager", meta: "2026 – now" },
       { name: "LootMart", note: "Product engineer intern", meta: "2026" },
       { name: "WeZero Studios", note: "Full-stack developer intern", meta: "2025" },
-    ],
-  },
-  {
-    id: "eggs",
-    label: "Easter eggs",
-    rows: [
-      { name: "Spreadsheet mode", egg: "sheet", note: "The page as a workbook. Type sheets anywhere, Esc to leave." },
-      { name: "Keyboard", egg: "keys", note: "Press ? for the list. J and K walk these rows; arrow keys page through the case studies." },
-      { name: "Console", note: "There’s a note in devtools for anyone who looks." },
     ],
   },
 ];
