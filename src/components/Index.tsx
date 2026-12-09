@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { groups, type Row } from "@/content/index";
+import { CopyEmail } from "@/components/CopyEmail";
 import { site } from "@/lib/site";
+
+// Stamped at build time: the deploy date and the commit it was built from.
+const built = new Date();
+const sha = process.env.VERCEL_GIT_COMMIT_SHA;
+const builtLabel = built.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
 
 function Name({ row }: { row: Row }) {
   if (!row.href) return <span className="ix-name">{row.name}</span>;
@@ -26,10 +32,10 @@ export function Index() {
         <p className="ix-bio">
           I write the spec and then help build it. Since April 2026 I’ve taken AI Sheets from prototype to launch, grown the Imagine
           Computer skills library to 195 skills, and shipped ImagineAcademy’s course model. Outside work I fix things in open-source
-          developer tools. I live in Islamabad.
+          developer tools.
         </p>
         <p className="ix-links">
-          <a href={`mailto:${site.email}`}>Email</a>
+          <CopyEmail email={site.email} />
           <a href={site.github} rel="me">GitHub</a>
           <a href={site.linkedin} rel="me">LinkedIn</a>
           <a href={site.resume}>Resume</a>
@@ -53,10 +59,15 @@ export function Index() {
 
       <footer className="ix-foot" style={{ ["--i" as string]: groups.length + 1 }}>
         <span>
-          {site.city}, {site.country}
-        </span>
-        <span>
-          Updated <time dateTime={site.updated}>December 2026</time>
+          Updated <time dateTime={built.toISOString()}>{builtLabel}</time>
+          {sha ? (
+            <>
+              {" · "}
+              <a className="ix-sha" href={`https://github.com/asjad3/asjad-portfolio/commit/${sha}`}>
+                {sha.slice(0, 7)}
+              </a>
+            </>
+          ) : null}
         </span>
       </footer>
     </main>

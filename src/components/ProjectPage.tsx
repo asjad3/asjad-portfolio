@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "./Footer";
 import { JsonLd } from "./JsonLd";
-import { Motion } from "./Motion";
 
 type Fact = { label: string; value: ReactNode };
 
@@ -24,17 +23,17 @@ export function ProjectPage({
     <>
       <a className="skip" href="#main">Skip to content</a>
       <main id="main" className="wrap page">
-        <nav aria-label="Breadcrumb" data-enter="">
+        <nav aria-label="Breadcrumb" style={{ ["--i" as string]: 0 }}>
           <Link className="crumb" href="/">
             ← Asjad Abbas
           </Link>
         </nav>
         <article>
-          <h1 data-enter="1">{name}</h1>
-          <p className="lede" data-enter="2">
+          <h1 style={{ ["--i" as string]: 1 }}>{name}</h1>
+          <p className="lede" style={{ ["--i" as string]: 2 }}>
             {lede}
           </p>
-          <div className="page-grid" data-enter="3">
+          <div className="page-grid" style={{ ["--i" as string]: 3 }}>
             <div className="prose">
               {children}
             </div>
@@ -50,7 +49,6 @@ export function ProjectPage({
         </article>
       </main>
       <Footer />
-      <Motion />
       <JsonLd data={data} />
     </>
   );

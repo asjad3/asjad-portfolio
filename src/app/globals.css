@@ -13,6 +13,19 @@
   --wrap: 1200px;
   --pad: clamp(20px, 5vw, 56px);
   --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --surface: #fff;
+  color-scheme: light dark;
+}
+/* dark: the same paper and graphite, swapped; the greys are re-mixed to keep AA contrast */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1d1f;
+    --graphite: #fbfbfa;
+    --lead: #c9cacd;
+    --pencil: #92959c;
+    --rule: #34363a;
+    --surface: #222326;
+  }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,16 +57,16 @@ img { display: block; max-width: 100%; height: auto; }
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--graphite); color: var(--paper); padding: 8px 12px; border-radius: 6px; z-index: 50; }
 .skip:focus { left: 12px; }
 
-.frame { position: relative; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+.frame { position: relative; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .frame figcaption { padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--pencil); display: flex; justify-content: space-between; gap: 12px; }
 .frame figcaption.head { border-top: 0; border-bottom: 1px solid var(--rule); }
 .shot { position: relative; }
 
-pre.code { font: 13px/1.75 var(--code); color: var(--lead); padding: 12px 0; overflow-x: auto; background: #fff; }
+pre.code { font: 13px/1.75 var(--code); color: var(--lead); padding: 12px 0; overflow-x: auto; background: var(--surface); }
 pre.code .ln { display: block; padding: 0 16px; }
 pre.code .k { color: var(--graphite); font-weight: 600; }
 
-.bench { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; background: #fff; }
+.bench { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
 .bench td { padding: 10px 16px; border-top: 1px solid var(--rule); color: var(--lead); }
 .bench tr:first-child td { border-top: 0; }
 .bench td:last-child { text-align: right; color: var(--graphite); font-weight: 700; white-space: nowrap; }
@@ -65,6 +78,12 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
 .ix-role { color: var(--pencil); }
 .ix-bio { margin-top: 18px; color: var(--lead); max-width: 36em; text-wrap: pretty; }
 .ix-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+/* Email swaps to "Copied" in place: both labels share one grid cell, so nothing beside it moves */
+.copy { display: inline-grid; }
+.copy > span { grid-area: 1 / 1; transition: opacity 180ms ease-out, filter 180ms ease-out; }
+.copy > span:last-child, .copy.done > span:first-child { opacity: 0; filter: blur(2px); }
+.copy.done > span:last-child { opacity: 1; filter: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ix-links a, .ix-link {
   text-decoration: underline;
   text-decoration-color: var(--rule);
@@ -73,11 +92,20 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
   transition: text-decoration-color 150ms ease-out;
 }
 .ix-links a:hover, .ix-link:hover { text-decoration-color: currentColor; }
+.ix-sha { color: inherit; text-decoration: none; transition: color 150ms ease-out; }
+.ix-sha:hover { color: var(--graphite); }
 
 .ix-group { margin-top: 56px; }
 .ix-group h2 { font-size: inherit; font-weight: 400; color: var(--pencil); margin-bottom: 10px; }
 .ix-group ul { list-style: none; }
-.ix-group li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 7px 0; }
+.ix-group li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 7px 0; transition: opacity 200ms ease-out; }
+/* the link covers its whole row, so the hit area is the row, not the word */
+.ix-link::after { content: ""; position: absolute; inset: 0 -10px; border-radius: 8px; }
+.ix-link:focus-visible { outline: none; }
+.ix-link:focus-visible::after { outline: 2px solid var(--graphite); outline-offset: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ix-group ul:has(.ix-link:hover) li:not(:has(.ix-link:hover)) { opacity: 0.4; }
+}
 .ix-name { font-weight: 600; justify-self: start; }
 .ix-arrow { display: inline-block; margin-left: 3px; font-weight: 400; color: var(--pencil); transition: transform 150ms ease-out, color 150ms ease-out; }
 .ix-link:hover .ix-arrow { transform: translate(1px, -1px); color: var(--graphite); }
@@ -88,12 +116,10 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
 
 @media (min-width: 720px) {
   .ix-group { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 24px; }
-  .ix-group h2 { padding-top: 7px; margin-bottom: 0; }
+  /* the label stays in view while its rows scroll past */
+  .ix-group h2 { padding-top: 7px; margin-bottom: 0; position: sticky; top: 24px; align-self: start; }
 }
 
-/* a single enter on first paint, section by section; nothing waits for scroll */
-@keyframes ix-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } }
-.motion .ix > * { animation: ix-in 640ms cubic-bezier(0.25, 0.1, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
 
 /* ───────── project pages ───────── */
 .page { max-width: 800px; margin-inline: auto; padding: clamp(40px, 10vh, 96px) var(--pad) 64px; font-size: 15px; line-height: 1.65; }
@@ -110,7 +136,7 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
 .prose ul { padding-left: 1.1em; }
 .prose li + li { margin-top: 8px; }
 .prose .frame, .prose .drawing { margin: 28px 0; }
-.prose code { font: 0.88em var(--code); background: #fff; border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
+.prose code { font: 0.88em var(--code); background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 24px; }
 .facts div { padding: 0; }
 .facts dt { color: var(--pencil); }
@@ -119,39 +145,9 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
 .page-foot div { padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--pencil); }
 
 /* ───────── motion ─────────
-   Only with the `motion` class: the boot script sets it unless the visitor prefers reduced motion or saves data. */
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-/* above the fold: rises in on first paint, without waiting for JS */
-.motion [data-enter] { animation: rise 0.9s var(--ease) backwards; }
-.motion [data-enter="1"] { animation-delay: 90ms; }
-.motion [data-enter="2"] { animation-delay: 180ms; }
-.motion [data-enter="3"] { animation-delay: 270ms; }
-/* below the fold: Motion.tsx holds it back, then lets it rise in as it scrolls into view */
-.motion .hold { opacity: 0; transform: translateY(18px); }
-.motion .hold.in { opacity: 1; transform: none; transition: opacity 0.8s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
-
-.living { position: relative; }
-.living > img { transition: opacity 0.6s ease; }
-.living .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; pointer-events: none; transition: opacity 0.6s ease; }
-.motion .living.has-clip .clip { display: block; }
-.motion .living.has-clip:not(.still) > img { opacity: 0; }
-.motion .living.has-clip.still .clip { opacity: 0; }
-/* drawings without a clip are revealed with a pencil sweep, left to right */
-.motion .living:not(.has-clip) > img {
-  -webkit-mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  mask-image: linear-gradient(100deg, #000 42%, transparent 58%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
-  -webkit-mask-position: 100% 0;
-  mask-position: 100% 0;
-}
-.motion .living.drawn:not(.has-clip) > img { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 1.6s var(--ease), mask-position 1.6s var(--ease); }
-
-@media print {
-  .motion .hold { opacity: 1; transform: none; }
-  .motion .living > img { opacity: 1; -webkit-mask: none; mask: none; }
-  .living .clip { display: none !important; }
-}
+   Only with the `motion` class (set before paint unless reduced motion or data saver). One enter, nothing waits for scroll. */
+@keyframes ix-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } }
+.motion .ix > *, .motion .page > nav, .motion .page article > * { animation: ix-in 640ms cubic-bezier(0.25, 0.1, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
 
 /* ───────── responsive ───────── */
 @media (max-width: 560px) {

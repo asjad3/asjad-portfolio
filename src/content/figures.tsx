@@ -1,7 +1,5 @@
 import Image from "next/image";
 import chatlySheets from "@/assets/shots/chatly-sheets.webp";
-import sheetsPlate from "@/assets/plates/sheets.webp";
-import { Living } from "@/components/Living";
 
 // Figures shared by the home page and the project pages.
 
@@ -19,11 +17,5 @@ export function SheetsShot() {
         </a>
       </figcaption>
     </figure>
-  );
-}
-
-export function SheetsDrawing() {
-  return (
-    <Living still={sheetsPlate} alt="Pencil drawing of a one-line prompt above an exploded stack of spreadsheet layers and a bar chart." sizes={half} />
   );
 }

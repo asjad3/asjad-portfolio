@@ -20,8 +20,6 @@ const person = {
     url: site.company.url,
     parentOrganization: { "@type": "Organization", name: site.company.parent, url: "https://vyro.ai" },
   },
-  homeLocation: { "@type": "Place", name: `${site.city}, ${site.country}` },
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
   sameAs: [site.github, site.linkedin],
   knowsAbout: ["Product management", "AI products", "Spreadsheet agents", "Coding agents", "Rust", "TypeScript", "Next.js"],
 };
