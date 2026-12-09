@@ -44,7 +44,7 @@ export default function Page() {
       lede="A spreadsheet agent that turns a single prompt into a working, multi-sheet workbook. I was the feature lead from the first prototype to launch."
       data={data}
       facts={[
-        { label: "Role", value: "Feature lead (associate product manager)" },
+        { label: "Role", value: "Feature lead" },
         { label: "Company", value: "Chatly by ImagineArt" },
         { label: "Status", value: "Live" },
         { label: "Try it", value: <a className="link" href="https://chatly.ai/agent/sheets">chatly.ai/agent/sheets</a> },

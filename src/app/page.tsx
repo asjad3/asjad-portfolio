@@ -1,11 +1,5 @@
-import { About } from "@/components/About";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
-import { MoreProjects } from "@/components/MoreProjects";
-import { Motion } from "@/components/Motion";
-import { Featured } from "@/content/featured";
+import { Index } from "@/components/Index";
 import { personId, site, websiteId } from "@/lib/site";
 
 const person = {
@@ -62,20 +56,7 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <section className="wrap section" id="work" aria-labelledby="work-title">
-          <h2 id="work-title" data-reveal="">
-            Selected work
-          </h2>
-          <Featured />
-        </section>
-        <MoreProjects />
-        <About />
-      </main>
-      <Footer />
-      <Motion />
+      <Index />
       <JsonLd data={structuredData} />
     </>
   );
