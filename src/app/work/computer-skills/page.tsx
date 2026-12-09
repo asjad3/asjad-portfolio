@@ -47,7 +47,7 @@ export default function Page() {
           down to a name and a tag per row, with no descriptions, subtitles or hint bar. On a phone the browser is a two-column
           grid. If nothing matches, Enter sends what you typed as a normal message.
         </p>
-        <Figure caption="Try it. The skills are examples; the behaviour is the real one.">
+        <Figure caption="Example skills.">
           <SlashMenu />
         </Figure>
       </Section>
@@ -70,7 +70,7 @@ export default function Page() {
           Making your own skills is where the plans differ. A free account can create one. Past that the API answers with its own
           error code, so the app can say exactly which limit was hit.
         </p>
-        <Code caption="What a free account gets on its second skill">{`
+        <Code>{`
 403 { "error": "skill_limit_reached" }
 `}</Code>
       </Section>

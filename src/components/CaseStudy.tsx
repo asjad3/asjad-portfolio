@@ -41,10 +41,8 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
       <main id="main" className="cs" data-prev={`/work/${c.prev.slug}`} data-next={`/work/${c.next.slug}`}>
         <nav aria-label="Breadcrumb" className="cs-crumb" style={{ ["--i" as string]: 0 }}>
           <Link className="crumb" href="/">
-            Asjad Abbas
+            ← Asjad Abbas
           </Link>
-          <span aria-hidden="true"> / </span>
-          <span aria-current="page">{c.name}</span>
         </nav>
 
         <header className="cs-head">
@@ -66,12 +64,10 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
 
         <nav className="cs-pager" aria-label="More work" style={{ ["--i" as string]: 4 }}>
           <Link href={`/work/${c.prev.slug}`} rel="prev" className="cs-pg">
-            <span>Previous</span>
-            {c.prev.name}
+            ← {c.prev.name}
           </Link>
           <Link href={`/work/${c.next.slug}`} rel="next" className="cs-pg cs-pg-next">
-            <span>Next</span>
-            {c.next.name}
+            {c.next.name} →
           </Link>
         </nav>
       </main>

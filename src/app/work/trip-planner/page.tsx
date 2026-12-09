@@ -21,7 +21,7 @@ export default function Page() {
           Tell Chatly where you want to go. It asks a few questions about dates, budget and how you like to travel, then finds
           routes, tickets and hotels and lays the trip out day by day on a 3D map, with the route animated between stops.
         </p>
-        <Shot src={trip} alt="The Trip Planner page in Chatly: a prompt box asking where you want to go, starter prompts, and suggested trips with prices and flight times." caption="chatlyai.app/agent/trip" href="https://chatlyai.app/agent/trip" />
+        <Shot src={trip} alt="The Trip Planner page in Chatly: a prompt box asking where you want to go, starter prompts, and suggested trips with prices and flight times." />
       </Section>
 
       <Section title="How it works">

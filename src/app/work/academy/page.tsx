@@ -23,7 +23,7 @@ export default function Page() {
           designed the course model underneath it: which lessons are free, what unlocks when, and what the course page tells you
           about where you are.
         </p>
-        <Shot src={academy} alt="The ImagineAcademy home page: a headline about making AI content at scale, two buttons, and a video below." caption="imagine.art/academy" href="https://www.imagine.art/academy" />
+        <Shot src={academy} alt="The ImagineAcademy home page: a headline about making AI content at scale, two buttons, and a video below." />
       </Section>
 
       <Section title="The model">
@@ -37,7 +37,7 @@ export default function Page() {
           <li>The first lesson of every module is a free preview, so you can judge a course before you pay for it.</li>
           <li>The course page always shows three states: done, up next, and locked.</li>
         </ul>
-        <Figure caption="A five-lesson module. Finish the free lesson and see what happens.">
+        <Figure>
           <CourseDemo />
         </Figure>
       </Section>

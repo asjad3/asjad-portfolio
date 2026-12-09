@@ -185,9 +185,8 @@ pre.code .c { color: var(--pencil); }
 .cs-sec-body .pr-meta a { color: var(--graphite); }
 
 .cs-pager { margin-top: 88px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.cs-pg { display: flex; flex-direction: column; text-decoration: none; font-weight: 600; width: fit-content; }
-.cs-pg span { font-weight: 400; color: var(--pencil); transition: color 150ms ease-out; }
-.cs-pg:hover span { color: var(--graphite); }
+.cs-pg { text-decoration: none; color: var(--pencil); width: fit-content; transition: color 150ms ease-out; }
+.cs-pg:hover { color: var(--graphite); }
 .cs-pg-next { justify-self: end; text-align: right; }
 
 /* ───────── demos ───────── */
