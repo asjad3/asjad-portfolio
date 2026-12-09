@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "./Footer";
-import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
 import { Motion } from "./Motion";
 
@@ -24,11 +23,10 @@ export function ProjectPage({
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header />
       <main id="main" className="wrap page">
         <nav aria-label="Breadcrumb" data-enter="">
-          <Link className="crumb link" href="/#work">
-            ← All work
+          <Link className="crumb" href="/">
+            ← Asjad Abbas
           </Link>
         </nav>
         <article>
