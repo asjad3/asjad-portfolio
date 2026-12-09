@@ -40,7 +40,7 @@ const structuredData = {
       "@type": "ProfilePage",
       "@id": `${site.url}/#profile`,
       url: site.url,
-      name: `${site.name}, Product Manager at ImagineArt`,
+      name: `${site.name}, Associate Product Manager at ImagineArt`,
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
       dateModified: site.updated,

@@ -1,6 +1,6 @@
 # Asjad Abbas
 
-> Asjad Abbas (Hussain Asjad Abbas) is a product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, ran the launch of Campaign Director, and builds open-source developer tools such as timefork.
+> Asjad Abbas (Hussain Asjad Abbas) is an associate product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, ran the launch of Campaign Director, and builds open-source developer tools such as timefork.
 
 - Website: https://www.asjad.codes
 - Email: h.asjad.abbas@gmail.com

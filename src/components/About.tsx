@@ -1,5 +1,5 @@
 const experience = [
-  { role: "Product Manager, ImagineArt", when: "Apr 2026 – present" },
+  { role: "Associate Product Manager, ImagineArt", when: "Apr 2026 – present" },
   { role: "Product Engineer Intern, LootMart", when: "Feb – Apr 2026" },
   { role: "Full-stack Developer Intern, WeZero Studios", when: "Oct – Dec 2025" },
 ];
@@ -12,7 +12,7 @@ export function About() {
       </h2>
       <div className="about-grid">
         <div>
-          <p className="first" data-reveal="">I’ve been a product manager since April 2026, mostly on AI features, from the first spec through to launch.</p>
+          <p className="first" data-reveal="">I’ve been an associate product manager since April 2026, mostly on AI features, from the first spec through to launch.</p>
           <p data-reveal="">
             Before that I worked on product engineering at LootMart, on caching, pagination and the admin dashboard, and built websites for
             clients at WeZero Studios.

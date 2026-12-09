@@ -2,7 +2,7 @@ export const site = {
   url: "https://www.asjad.codes",
   name: "Asjad Abbas",
   fullName: "Hussain Asjad Abbas",
-  jobTitle: "Product Manager",
+  jobTitle: "Associate Product Manager",
   company: { name: "ImagineArt", url: "https://www.imagine.art", parent: "Vyro.ai" },
   city: "Islamabad",
   country: "Pakistan",
@@ -12,7 +12,7 @@ export const site = {
   updated: "2026-12-09",
   resume: "/resume",
   description:
-    "Asjad Abbas is a product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, and builds open-source developer tools such as timefork.",
+    "Asjad Abbas is an associate product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, and builds open-source developer tools such as timefork.",
 } as const;
 
 export const personId = `${site.url}/#person`;
