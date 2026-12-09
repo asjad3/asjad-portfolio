@@ -5,7 +5,7 @@ import "./globals.css";
 
 const sans = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-const title = `${site.name}, Product Manager at ImagineArt`;
+const title = `${site.name}, Associate Product Manager at ImagineArt`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

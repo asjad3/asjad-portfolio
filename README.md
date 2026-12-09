@@ -1,6 +1,6 @@
 # asjad.codes
 
-Personal site of Asjad Abbas, product manager at ImagineArt.
+Personal site of Asjad Abbas, associate product manager at ImagineArt.
 
 Each featured project pairs a short description with evidence: a live screenshot, source code or a measured number.
 

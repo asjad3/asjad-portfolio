@@ -11,7 +11,7 @@ export function Hero() {
             {site.name}
           </h1>
           <p className="line" data-enter="1">
-            Product manager at ImagineArt. I write product specs, and I still write code.
+            Associate product manager at ImagineArt. I write product specs, and I still write code.
           </p>
           <p className="intro" data-enter="2">
             Since April 2026 I’ve led AI Sheets from the first prototype to launch, owned the AI Trip Planner, and ran the launch of

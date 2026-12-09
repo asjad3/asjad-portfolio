@@ -131,15 +131,17 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {Product Manager}{Apr. 2026 -- Present}
-      {ImagineArt (Chatly), Vyro.ai}{Islamabad, Pakistan}
+      {Associate Product Manager}{Apr. 2026 -- Present}
+      {\href{https://www.imagine.art}{\underline{ImagineArt}} (Chatly), Vyro.ai}{Islamabad, Pakistan}
       \resumeItemListStart
-        \resumeItem{Led AI Sheets from 0 to 1 as feature lead, from the spreadsheet-engine vendor evaluation to production launch}
-        \resumeItem{Validated the MVP that turns one prompt into a multi-sheet workbook with formulas, pivot tables and charts}
+        \resumeItem{Led \href{https://chatlyai.app/agent/sheets}{\underline{AI Sheets}} from 0 to 1 as feature lead, from the spreadsheet-engine vendor evaluation to production launch}
+        \resumeItem{Grew the \href{https://www.imagine.art/computer}{\underline{Imagine Computer}} skills library to 195 skills, nearly doubling it by mining top users' prompts}
+        \resumeItem{Added search tags and plan-based gating to the skills library, and pulled skills too slow for the agent harness}
+        \resumeItem{Shipped the \href{https://www.imagine.art/academy}{\underline{ImagineAcademy}} course model: ordered lesson unlocks, free previews and a self-hosted video player}
+        \resumeItem{Ran Chatly's music Google Ads campaigns, built their landing pages, and reworked the funnel from user journeys}
+        \resumeItem{Redirected Imagine Echo from dictation to meeting notes, and designed its personalization features for release}
+        \resumeItem{Ran the May 2026 launch of \href{https://github.com/Vyro-ai/imagine-campaign-director}{\underline{Campaign Director}}, an open-source campaign-video agent, with 10 influencer videos}
         \resumeItem{Owned AI Trip Planner end to end, aligning ML, frontend, backend and design on a chat planner with a 3D map}
-        \resumeItem{Ran the May 2026 launch of Imagine Campaign Director, an open-source AI campaign-video agent}
-        \resumeItem{Coordinated 10 influencer videos and paid social and Reddit campaigns for the Campaign Director launch}
-        \resumeItem{Driving Imagine Echo, which extends the Imagine Computer product line into voice}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -166,20 +168,32 @@
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{timefork} $|$ \emph{Rust, APFS clonefile, Linux reflink}}{Aug. 2026}
+          {\textbf{Open-source contributions} $|$ \emph{Rust, Python, TypeScript}}{Aug. 2026 -- Nov. 2026}
           \resumeItemListStart
-            \resumeItem{Open-source tool that snapshots a coding agent's workspace before each tool call, with rewind, diff and fork}
-            \resumeItem{Checkpoints an 18 GB, 78,000-file project in 0.9 s with copy-on-write clones and near-zero extra disk}
-            \resumeItem{Runs as an agent hook with no daemon, FUSE or database, and fails open so it never blocks the agent}
+            \resumeItem{\href{https://github.com/vercel/turborepo/pull/14979}{\underline{vercel/turborepo \#14979}}: kept git hashing working for task inputs that live outside the repository}
+            \resumeItem{\href{https://github.com/microsoft/markitdown/pull/2266}{\underline{microsoft/markitdown \#2266}}: escaped pipes and newlines when converting CSV to Markdown tables}
+            \resumeItem{\href{https://github.com/cjpais/Handy/pull/1838}{\underline{cjpais/Handy \#1838}}: recovered the microphone stream after the audio capture worker dies}
+            \resumeItem{\href{https://github.com/run-llama/llama_index/pull/22555}{\underline{run-llama/llama\_index \#22555}}: corrected the Claude Opus 4.6 context window to 1M tokens}
+            \resumeItem{\href{https://github.com/anomalyco/models.dev/pull/3961}{\underline{anomalyco/models.dev \#3961}}: dropped temperature support from Claude models that reject sampling params}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{Open-source contributions} $|$ \emph{Python}}{Aug. 2026 -- Sep. 2026}
+          {\textbf{\href{https://github.com/asjad3/vyro-thon}{\underline{Grabpic}}} $|$ \emph{FastAPI, Postgres, pgvector, Next.js}}{Apr. 2026}
           \resumeItemListStart
-            \resumeItem{microsoft/markitdown: merged fix that escapes pipes and newlines when converting CSV to Markdown tables}
-            \resumeItem{run-llama/llama\_index: merged fix correcting the Claude Opus 4.6 context window to 1M tokens}
+            \resumeItem{Event photo search built solo at Vyrothon: clusters faces, then finds every photo of you from one selfie}
+            \resumeItem{Swapped ArcFace for dlib to fit a 512 MB host, and documented the accuracy cost and the upgrade path}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{MCP-Indexed Knowledge Store} $|$ \emph{Next.js, TypeScript, SQLite FTS5, MCP}}{2025}
+          {\textbf{\href{https://github.com/asjad3/toolsmith}{\underline{toolsmith}}} $|$ \emph{MCP, fastn gateway}}{Sep. 2026}
+          \resumeItemListStart
+            \resumeItem{Design for an agent that builds, tests and then uses its own API connectors at runtime}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{\href{https://galleristapp.vercel.app}{\underline{Gallerist}}} $|$ \emph{Next.js, TypeScript}}{2026}
+          \resumeItemListStart
+            \resumeItem{Free browser tool that turns seven slide layouts into Product Hunt gallery images, exported at 1270 x 760}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/asjad3/agentic-knowledge}{\underline{MCP-Indexed Knowledge Store}}} $|$ \emph{Next.js, TypeScript, SQLite FTS5, MCP}}{2025}
           \resumeItemListStart
             \resumeItem{Markdown source of truth with a SQLite FTS5 index, exposed as an MCP server for any MCP-compatible agent}
           \resumeItemListEnd
@@ -193,7 +207,7 @@
      \textbf{Languages}{: TypeScript, JavaScript, Python, Rust, SQL, HTML/CSS} \\
      \textbf{Frameworks}{: Next.js, React, React Native, Expo, Node.js, Express, Tailwind CSS} \\
      \textbf{Developer Tools}{: Git, Docker, Vercel, Supabase, PostgreSQL, MySQL, SQLite, MongoDB, MCP} \\
-     \textbf{Product}{: PRDs, roadmapping, vendor evaluation, cross-functional leadership, Linear, Notion, Figma}
+     \textbf{Product}{: PRDs, roadmapping, vendor evaluation, Google Ads, SEO/GEO, user-journey analysis, Linear, Notion, Figma}
     }}
  \end{itemize}
 
