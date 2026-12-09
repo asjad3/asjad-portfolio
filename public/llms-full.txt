@@ -1,10 +1,10 @@
 # Asjad Abbas — full text
 
-Updated October 2026. Source: https://www.asjad.codes
+Updated December 2026. Source: https://www.asjad.codes
 
 ## Summary
 
-Asjad Abbas (full name Hussain Asjad Abbas) is an associate product manager at ImagineArt, a company owned by Vyro.ai, based in Islamabad, Pakistan. Since April 2026 he has led AI Sheets from the first prototype to launch, owned the AI Trip Planner, and run the launch of Campaign Director. He is currently working on Imagine Echo. He writes product specs and still writes code.
+Asjad Abbas (full name Hussain Asjad Abbas) is an associate product manager at ImagineArt, a company owned by Vyro.ai, based in Islamabad, Pakistan. Since April 2026 he has led AI Sheets from the first prototype to launch, owned the AI Trip Planner, and run the launch of Campaign Director. He now runs the Imagine Computer skills library and ImagineAcademy. He writes product specs and still writes code.
 
 Contact: h.asjad.abbas@gmail.com · GitHub https://github.com/asjad3 · LinkedIn https://www.linkedin.com/in/hussain-asjad-abbas-5a5a6b353/ · Resume https://www.asjad.codes/resume
 
@@ -18,21 +18,6 @@ Contact: h.asjad.abbas@gmail.com · GitHub https://github.com/asjad3 · LinkedIn
 
 AI Sheets is the spreadsheet agent in Chatly. You describe the workbook you need, such as a budget, an expense report or an event tracker, and it builds several sheets with working formulas, pivot tables and charts. Asjad was the feature lead from the first prototype to launch. He ran the evaluation of spreadsheet engines and chose the one the team licensed instead of building its own, defined and validated the first version (one prompt in, a complete multi-sheet workbook out), and took the feature from prototype to production. Live at https://chatly.ai/agent/sheets.
 
-## timefork (https://www.asjad.codes/work/timefork)
-
-timefork is an open-source command-line tool written in Rust (MIT license). It snapshots a whole project folder before a coding agent edits a file or runs a command, so you can go back to any point, compare two points, or branch from one. Git only protects the files it tracks; agents also touch build output, installed packages and local databases.
-
-How it works:
-- A hook takes a snapshot of the project folder before each agent change.
-- Snapshots are copy-on-write clones made by the file system (clonefile on macOS APFS, reflinks on Linux btrfs and XFS), so nothing is copied until a file changes.
-- A journal records when each snapshot was taken, what the agent was about to do, and the git commit at the time.
-- Restoring is undoable; forking copies any snapshot into a new folder so several agents can work in parallel.
-- The hook never blocks the agent. There is no background process, file system driver or database.
-
-Speed on an 18 GB project with 78,000 files on an Apple M4: snapshot 0.9 s, fork 1.0 s, restore 3.0 s, almost no extra disk after four snapshots and a fork.
-
-Install: brew install asjad3/timefork/timefork, then timefork init and timefork install-hooks. Source: https://github.com/asjad3/timefork
-
 ## Gallerist (https://www.asjad.codes/work/gallerist)
 
 Gallerist is a free, browser-based editor for Product Hunt gallery images. Instead of a blank canvas it starts from seven slide layouts: The Hook, The Evidence, The Trio, The Number, The Praise, The Turn and The Invitation. It has eight colourways (Gesso, Porcelain, Butter, Sandstone, Ultramarine, Verdigris, Mulberry and Ink), six paper finishes and four type pairings, and exports PNGs at 1270 × 760, Product Hunt's gallery size, at twice the resolution. No account, no watermark. https://galleristapp.vercel.app
@@ -40,12 +25,20 @@ Gallerist is a free, browser-based editor for Product Hunt gallery images. Inste
 ## More projects
 
 At work, as an associate product manager at ImagineArt:
-- Imagine Echo: takes the Imagine Computer product line into voice. In progress.
+- Imagine Computer skills: Asjad grew the skills library to 195 by going through what top users asked for, then added search tags and plan-based limits. https://www.imagine.art/computer
+- ImagineAcademy: courses whose lessons unlock in order, with the first lesson of each module free to watch, on a self-hosted video player. https://www.imagine.art/academy
 - Campaign Director: an open-source agent that turns a brief into a campaign video. Asjad ran the launch, including ten influencer videos and paid social. https://github.com/Vyro-ai/imagine-campaign-director
 - AI Trip Planner: trip planning in chat with the itinerary on an interactive 3D map. Asjad owned it end to end.
+- Imagine Echo: takes the Imagine Computer product line into voice. In progress.
+
+Open source (merged pull requests):
+- Turborepo: git hashing keeps working for task inputs outside the repository. https://github.com/vercel/turborepo/pull/14979
+- MarkItDown: pipes and line breaks survive CSV-to-Markdown conversion. https://github.com/microsoft/markitdown/pull/2266
+- Handy: the microphone stream recovers after the audio capture worker dies. https://github.com/cjpais/Handy/pull/1838
+- LlamaIndex: the Claude Opus 4.6 context window is corrected to 1M tokens. https://github.com/run-llama/llama_index/pull/22555
+- models.dev: temperature support dropped from Claude models that reject sampling parameters. https://github.com/anomalyco/models.dev/pull/3961
 
 On his own:
+- Grabpic: upload event photos, then find every one you're in with a single selfie. Built solo at Vyrothon. https://github.com/asjad3/vyro-thon
 - toolsmith: a design for an agent that builds its own API connectors when it needs one, tests them, then uses them. https://github.com/asjad3/toolsmith
-- Grabpic: upload event photos, then find every one you're in with a single selfie. Built at Vyrothon. https://vyro-thon.vercel.app
-- LLM fusion study: an experiment testing whether a panel of language models with a judge beats a single frontier model. https://github.com/asjad3/ml-paper
-- MarkItDown: a merged fix to Microsoft's document converter so pipes and line breaks survive CSV-to-Markdown conversion. https://github.com/microsoft/markitdown/pull/2266
+- MCP knowledge store: Markdown files as the source of truth with a SQLite full-text index, served over MCP to any agent. https://github.com/asjad3/agentic-knowledge

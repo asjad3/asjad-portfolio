@@ -15,7 +15,7 @@ export function Hero() {
           </p>
           <p className="intro" data-enter="2">
             Since April 2026 I’ve led AI Sheets from the first prototype to launch, owned the AI Trip Planner, and ran the launch of
-            Campaign Director. Now I’m working on Imagine Echo. I live and work in Islamabad.
+            Campaign Director. Now I run the Imagine Computer skills library and ImagineAcademy. I live and work in Islamabad.
           </p>
           <p className="contact" data-enter="3">
             <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
