@@ -91,12 +91,6 @@ export const groups: Group[] = [
     label: "Projects",
     rows: [
       {
-        name: "Gallerist",
-        href: "/work/gallerist",
-        note: "Product Hunt gallery images from seven slide layouts, in the browser.",
-        meta: "2026",
-      },
-      {
         name: "Grabpic",
         href: "https://github.com/asjad3/vyro-thon",
         note: "Find every event photo you’re in from one selfie. Built solo at Vyrothon.",
