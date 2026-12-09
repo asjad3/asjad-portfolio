@@ -16,18 +16,20 @@ Contact: h.asjad.abbas@gmail.com · GitHub https://github.com/asjad3 · LinkedIn
 
 ## AI Sheets (https://www.asjad.codes/work/ai-sheets)
 
-AI Sheets is the spreadsheet agent in Chatly. You describe the workbook you need, such as a budget, an expense report or an event tracker, and it builds several sheets with working formulas, pivot tables and charts. Asjad was the feature lead from the first prototype to launch. He ran the evaluation of spreadsheet engines and chose the one the team licensed instead of building its own, defined and validated the first version (one prompt in, a complete multi-sheet workbook out), and took the feature from prototype to production. Live at https://chatly.ai/agent/sheets.
+AI Sheets is the spreadsheet agent in Chatly. You describe the workbook you need, such as a budget, an expense report or an event tracker, and it builds several sheets with working formulas, pivot tables and charts. Asjad built the first prototype over a weekend in May 2026, stress-tested it, compared two licensable spreadsheet engines feature by feature, benchmarked models on speed, accuracy and cost, wrote the ten launch templates, and was feature lead through launch. Live at https://chatlyai.app/agent/sheets.
 
-## More projects
+## More work
+
+Each item below that has a case study links to it on asjad.codes.
 
 At work, as an associate product manager at ImagineArt:
-- Imagine Computer skills: Asjad grew the skills library to 195 by going through what top users asked for, then added search tags and plan-based limits. https://www.imagine.art/computer
-- ImagineAcademy: courses whose lessons unlock in order, with the first lesson of each module free to watch, on a self-hosted video player. https://www.imagine.art/academy
-- Campaign Director: an open-source agent that turns a brief into a campaign video. Asjad ran the launch, including ten influencer videos and paid social. https://github.com/Vyro-ai/imagine-campaign-director
-- AI Trip Planner: trip planning in chat with the itinerary on an interactive 3D map. Asjad owned it end to end.
+- Imagine Computer skills: Asjad grew the skills library to 195 by going through what top users asked for, then added generated search tags, a simpler slash menu and plan-based limits. Case study: https://www.asjad.codes/work/computer-skills
+- ImagineAcademy: courses whose lessons unlock in order, with the first lesson of each module free to watch, on a self-hosted video player with a YouTube fallback. Case study: https://www.asjad.codes/work/academy
+- Campaign Director: an open-source agent that turns a brief into a campaign video. Asjad ran the launch, including ten influencer videos. Case study: https://www.asjad.codes/work/campaign-director
+- AI Trip Planner: trip planning in chat with the itinerary on an interactive 3D map. Asjad owned it end to end and shipped it in July 2026. Case study: https://www.asjad.codes/work/trip-planner
 - Imagine Echo: takes the Imagine Computer product line into voice. In progress.
 
-Open source (merged pull requests):
+Open source (merged pull requests, written up at https://www.asjad.codes/work/open-source):
 - Turborepo: git hashing keeps working for task inputs outside the repository. https://github.com/vercel/turborepo/pull/14979
 - MarkItDown: pipes and line breaks survive CSV-to-Markdown conversion. https://github.com/microsoft/markitdown/pull/2266
 - Handy: the microphone stream recovers after the audio capture worker dies. https://github.com/cjpais/Handy/pull/1838
@@ -35,6 +37,6 @@ Open source (merged pull requests):
 - models.dev: temperature support dropped from Claude models that reject sampling parameters. https://github.com/anomalyco/models.dev/pull/3961
 
 On his own:
-- Grabpic: upload event photos, then find every one you're in with a single selfie. Built solo at Vyrothon. https://github.com/asjad3/vyro-thon
-- toolsmith: a design for an agent that builds its own API connectors when it needs one, tests them, then uses them. https://github.com/asjad3/toolsmith
+- Grabpic: upload event photos, then find every one you're in with a single selfie. Built solo at Vyrothon. Case study: https://www.asjad.codes/work/grabpic
+- toolsmith: a design for an agent that builds its own API connectors when it needs one, tests them, then uses them. Case study: https://www.asjad.codes/work/toolsmith
 - MCP knowledge store: Markdown files as the source of truth with a SQLite full-text index, served over MCP to any agent. https://github.com/asjad3/agentic-knowledge

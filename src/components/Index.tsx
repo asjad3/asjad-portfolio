@@ -1,26 +1,32 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { groups, type Row } from "@/content/index";
 import { CopyEmail } from "@/components/CopyEmail";
 import { site } from "@/lib/site";
 
-// Stamped at build time: the deploy date and the commit it was built from.
-const built = new Date();
-const sha = process.env.VERCEL_GIT_COMMIT_SHA;
-const builtLabel = built.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
-
 function Name({ row }: { row: Row }) {
+  if (row.egg)
+    return (
+      <button type="button" className="ix-name ix-link ix-egg" data-egg={row.egg}>
+        {row.name}
+      </button>
+    );
   if (!row.href) return <span className="ix-name">{row.name}</span>;
-  const external = row.href.startsWith("http");
-  return external ? (
-    <a className="ix-name ix-link" href={row.href}>
-      {row.name}
-      <span className="ix-arrow" aria-hidden="true">↗</span>
-    </a>
-  ) : (
+  if (row.href.startsWith("http"))
+    return (
+      <a className="ix-name ix-link" href={row.href}>
+        {row.name}
+        <span className="ix-arrow" aria-hidden="true">↗</span>
+      </a>
+    );
+  // a case study: its name morphs into the page title on the way in
+  const slug = row.href.startsWith("/work/") && !row.href.includes("#") ? row.href.slice(6) : null;
+  const link = (
     <Link className="ix-name ix-link" href={row.href}>
       {row.name}
     </Link>
   );
+  return slug ? <ViewTransition name={`title-${slug}`}>{link}</ViewTransition> : link;
 }
 
 export function Index() {
@@ -57,19 +63,6 @@ export function Index() {
         </section>
       ))}
 
-      <footer className="ix-foot" style={{ ["--i" as string]: groups.length + 1 }}>
-        <span>
-          Updated <time dateTime={built.toISOString()}>{builtLabel}</time>
-          {sha ? (
-            <>
-              {" · "}
-              <a className="ix-sha" href={`https://github.com/asjad3/asjad-portfolio/commit/${sha}`}>
-                {sha.slice(0, 7)}
-              </a>
-            </>
-          ) : null}
-        </span>
-      </footer>
     </main>
   );
 }

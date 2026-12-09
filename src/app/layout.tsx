@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Eggs } from "@/components/Eggs";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -58,7 +59,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="me" href={site.linkedin} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for language models" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Eggs />
+      </body>
     </html>
   );
 }
