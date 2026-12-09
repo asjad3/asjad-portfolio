@@ -4,9 +4,6 @@ import {
   GalleristShot,
   SheetsDrawing,
   SheetsShot,
-  TimeforkBench,
-  TimeforkCode,
-  TimeforkDrawing,
 } from "./figures";
 
 export function Featured() {
@@ -26,28 +23,6 @@ export function Featured() {
         formulas, pivot tables and charts across several sheets. I led it from the first prototype to
         launch. Early on we chose to license a spreadsheet engine instead of building our own, so the team
         could spend its time on the AI that writes the workbooks.
-      </Project>
-
-      <Project
-        id="timefork"
-        name="timefork"
-        actions={[
-          { label: "Source on GitHub", href: "https://github.com/asjad3/timefork" },
-          { label: "More about timefork", href: "/work/timefork" },
-        ]}
-        proof={
-          <>
-            <TimeforkCode />
-            <TimeforkBench />
-          </>
-        }
-        drawing={<TimeforkDrawing />}
-      >
-        Coding agents sometimes delete or overwrite things git never tracked, like build output, node_modules or a local database.
-        timefork, an open-source tool I wrote in Rust, snapshots the whole project folder
-        before each change an agent makes,
-        using the file system’s copy-on-write clones, so you can go back to any point or branch from it.
-        On an 18 GB project a snapshot takes 0.9 seconds and almost no extra disk space.
       </Project>
 
       <Project
