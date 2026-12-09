@@ -21,6 +21,7 @@ export function Hero() {
             <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
             <a className="link" href={site.github} rel="me">GitHub</a>
             <a className="link" href={site.linkedin} rel="me">LinkedIn</a>
+            <a className="link" href={site.resume}>Resume</a>
           </p>
         </div>
         <Living

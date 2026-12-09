@@ -1,0 +1,202 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+% pdfLaTeX-only lines are guarded so the file also builds with tectonic (XeTeX), which emits Unicode text by itself
+\ifdefined\pdfgentounicode\input{glyphtounicode}\fi
+\hypersetup{pdftitle={Hussain Asjad Abbas - Resume}, pdfauthor={Hussain Asjad Abbas}}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Hussain Asjad Abbas} \\ \vspace{1pt}
+    \small +92 325 5505559 $|$ \href{mailto:h.asjad.abbas@gmail.com}{\underline{h.asjad.abbas@gmail.com}} $|$
+    \href{https://asjad.codes}{\underline{asjad.codes}} $|$
+    \href{https://www.linkedin.com/in/asjadabbas/}{\underline{linkedin.com/in/asjadabbas}} $|$
+    \href{https://github.com/asjad3}{\underline{github.com/asjad3}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {National University of Sciences and Technology (NUST)}{Islamabad, Pakistan}
+      {Bachelor of Science in Computer Science}{Aug. 2025 -- May 2029}
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Product Manager}{Apr. 2026 -- Present}
+      {ImagineArt (Chatly), Vyro.ai}{Islamabad, Pakistan}
+      \resumeItemListStart
+        \resumeItem{Led AI Sheets from 0 to 1 as feature lead, from the spreadsheet-engine vendor evaluation to production launch}
+        \resumeItem{Validated the MVP that turns one prompt into a multi-sheet workbook with formulas, pivot tables and charts}
+        \resumeItem{Owned AI Trip Planner end to end, aligning ML, frontend, backend and design on a chat planner with a 3D map}
+        \resumeItem{Ran the May 2026 launch of Imagine Campaign Director, an open-source AI campaign-video agent}
+        \resumeItem{Coordinated 10 influencer videos and paid social and Reddit campaigns for the Campaign Director launch}
+        \resumeItem{Driving Imagine Echo, which extends the Imagine Computer product line into voice}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Product Engineer Intern}{Feb. 2026 -- Apr. 2026}
+      {LootMart}{}
+      \resumeItemListStart
+        \resumeItem{Built a Next.js server-side cache with tag-based invalidation, cutting latency on repeated queries}
+        \resumeItem{Added cursor-based pagination with infinite scroll, and segment-level ISR revalidation}
+        \resumeItem{Built the admin dashboard for products, stores, orders and categories, with role-based access control}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Full Stack Developer Intern}{Oct. 2025 -- Dec. 2025}
+      {WeZero Studios}{}
+      \resumeItemListStart
+        \resumeItem{Built responsive client websites and landing pages with React and Node.js}
+        \resumeItem{Integrated Supabase for authentication, database and real-time data sync across client projects}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{timefork} $|$ \emph{Rust, APFS clonefile, Linux reflink}}{Aug. 2026}
+          \resumeItemListStart
+            \resumeItem{Open-source tool that snapshots a coding agent's workspace before each tool call, with rewind, diff and fork}
+            \resumeItem{Checkpoints an 18 GB, 78,000-file project in 0.9 s with copy-on-write clones and near-zero extra disk}
+            \resumeItem{Runs as an agent hook with no daemon, FUSE or database, and fails open so it never blocks the agent}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Open-source contributions} $|$ \emph{Python}}{Aug. 2026 -- Sep. 2026}
+          \resumeItemListStart
+            \resumeItem{microsoft/markitdown: merged fix that escapes pipes and newlines when converting CSV to Markdown tables}
+            \resumeItem{run-llama/llama\_index: merged fix correcting the Claude Opus 4.6 context window to 1M tokens}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{MCP-Indexed Knowledge Store} $|$ \emph{Next.js, TypeScript, SQLite FTS5, MCP}}{2025}
+          \resumeItemListStart
+            \resumeItem{Markdown source of truth with a SQLite FTS5 index, exposed as an MCP server for any MCP-compatible agent}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: TypeScript, JavaScript, Python, Rust, SQL, HTML/CSS} \\
+     \textbf{Frameworks}{: Next.js, React, React Native, Expo, Node.js, Express, Tailwind CSS} \\
+     \textbf{Developer Tools}{: Git, Docker, Vercel, Supabase, PostgreSQL, MySQL, SQLite, MongoDB, MCP} \\
+     \textbf{Product}{: PRDs, roadmapping, vendor evaluation, cross-functional leadership, Linear, Notion, Figma}
+    }}
+ \end{itemize}
+
+
+%-------------------------------------------
+\end{document}
