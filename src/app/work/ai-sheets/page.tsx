@@ -1,67 +1,88 @@
 import type { Metadata } from "next";
-import { ProjectPage } from "@/components/ProjectPage";
-import { SheetsShot } from "@/content/figures";
-import { personId, site } from "@/lib/site";
+import { CaseStudy, Section, caseMetadata } from "@/components/CaseStudy";
+import { Quote, Shot, Timeline } from "@/components/blocks";
+import sheets from "@/assets/shots/chatly-sheets.webp";
 
-const description =
-  "AI Sheets is a spreadsheet agent that turns a single prompt into a multi-sheet workbook with formulas, pivot tables and charts. Asjad Abbas was the feature lead from the first prototype to launch.";
-
-export const metadata: Metadata = {
-  title: "AI Sheets",
-  description,
-  alternates: { canonical: "/work/ai-sheets" },
-  openGraph: { type: "article", title: `AI Sheets · ${site.name}`, description, url: "/work/ai-sheets", images: ["/og/ai-sheets.png"] },
-  twitter: { card: "summary_large_image", title: `AI Sheets · ${site.name}`, description, images: ["/og/ai-sheets.png"] },
-};
-
-const data = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: "AI Sheets",
-      url: "https://chatly.ai/agent/sheets",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      description: "A spreadsheet agent in Chatly that builds multi-sheet workbooks with formulas, pivot tables and charts from a single prompt.",
-      publisher: { "@type": "Organization", name: "Chatly by ImagineArt", url: "https://chatly.ai" },
-      contributor: { "@id": personId },
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.name, item: site.url },
-        { "@type": "ListItem", position: 2, name: "AI Sheets", item: `${site.url}/work/ai-sheets` },
-      ],
-    },
-  ],
-};
+export const metadata: Metadata = caseMetadata("ai-sheets");
 
 export default function Page() {
   return (
-    <ProjectPage
-      name="AI Sheets"
-      lede="A spreadsheet agent that turns a single prompt into a working, multi-sheet workbook. I was the feature lead from the first prototype to launch."
-      data={data}
+    <CaseStudy
+      slug="ai-sheets"
       facts={[
         { label: "Role", value: "Feature lead" },
-        { label: "Company", value: "Chatly by ImagineArt" },
-        { label: "Status", value: "Live" },
-        { label: "Try it", value: <a className="link" href="https://chatly.ai/agent/sheets">chatly.ai/agent/sheets</a> },
+        { label: "When", value: "May 2026 – now" },
+        { label: "Product", value: "Chatly by ImagineArt" },
+        { label: "Try it", value: <a className="link" href="https://chatlyai.app/agent/sheets">chatlyai.app</a> },
       ]}
     >
-      <h2>What it does</h2>
-      <p>
-        You describe the workbook you need, such as a budget, an expense report or an event tracker, and AI Sheets builds it: several
-        sheets, working formulas, pivot tables and charts.
-      </p>
-      <SheetsShot />
-      <h2>What I did</h2>
-      <ul>
-        <li>Ran the evaluation of spreadsheet engines and chose the one we licensed, instead of building our own.</li>
-        <li>Defined and validated the first version: one prompt in, a complete multi-sheet workbook out.</li>
-        <li>Took the feature from prototype to production.</li>
-      </ul>
-    </ProjectPage>
+      <Section title="Overview">
+        <p>
+          You describe the workbook you need, such as a budget, a sales pipeline or a KPI dashboard, and AI Sheets builds it in a
+          spreadsheet that runs in the browser. Every sheet comes back with seed data, live formulas, pivot tables and charts, and
+          exports to Excel.
+        </p>
+        <Shot src={sheets} alt="The AI Sheets page in Chatly: a prompt box in Sheets mode above a grid of workbook templates." caption="chatlyai.app/agent/sheets" href="https://chatlyai.app/agent/sheets" />
+      </Section>
+
+      <Section title="First week">
+        <p>
+          It started as a weekend prototype. I wired a commercial spreadsheet engine into our agent and gave the agent
+          Anthropic’s spreadsheet skills. By Sunday night a one-line prompt was producing a multi-sheet workbook with working
+          formulas and several chart types. I then had Claude write a set of harder prompts, with pivots and nested functions,
+          to break it before anyone in engineering spent time on it.
+        </p>
+        <Timeline
+          items={[
+            { when: "Sat 9 May", what: "Prototype running in the agent repo. Formulas checked by hand." },
+            { when: "Sun 10 May", what: "Excel export and a first pass on the viewer. Fifteen stress prompts." },
+            { when: "Mon 11 May", what: "Built the same workbook on both candidate engines and compared them feature by feature." },
+            { when: "Tue 12 May", what: "Design done, trial licence in hand, handed to engineering." },
+            { when: "Sat 30 May", what: "Wrote the ten launch templates." },
+          ]}
+        />
+      </Section>
+
+      <Section title="The engine">
+        <p>
+          Writing our own spreadsheet engine was never an option on that timeline, so the real decision was which one to
+          license. Both candidates covered formulas, pivots and charts. One had a few AI-specific features the other lacked,
+          but nothing we needed for version one. With the products that close, I took it to price and licence terms, and got a
+          trial key so engineering could start the next morning without waiting on a contract.
+        </p>
+      </Section>
+
+      <Section title="The model">
+        <p>
+          The first build ran on a large model, and each workbook cost too much for a feature that free users would hit. I
+          benchmarked the models we had on three things, weighted equally: time to a finished workbook, whether the numbers and
+          formulas were right (checked cell by cell, not by how the sheet looked), and price per token.
+        </p>
+        <p>
+          The fastest model hallucinated once the dataset got large. The reasoning models were accurate but took five to six
+          minutes per sheet. I recommended a fast mid-size model for this one skill and put up the change to switch it.
+        </p>
+      </Section>
+
+      <Section title="Templates">
+        <p>
+          A blank prompt box is a hard start, so the page opens on templates. Each one is a full prompt that names the sheets,
+          the formulas and the formatting, so the first result is already good.
+        </p>
+        <Quote caption="One of the ten launch templates">
+          Create a KPI Dashboard spreadsheet with a top summary row of 6 metric cards (Revenue, Growth %, Customer Count, Churn,
+          NPS, CAC), each showing current value vs target with color-coded conditional formatting. Below it, add a monthly data
+          table feeding sparkline trend charts for each KPI.
+        </Quote>
+      </Section>
+
+      <Section title="After launch">
+        <p>
+          I read through the chats of the heaviest Sheets users. That turned up problems a demo never shows: the agent
+          inventing figures on long builds, or stray files appearing next to the workbook. Each went to engineering as an issue
+          with the chat that caused it attached.
+        </p>
+      </Section>
+    </CaseStudy>
   );
 }

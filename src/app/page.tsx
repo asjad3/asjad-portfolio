@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { Index } from "@/components/Index";
+import { cases } from "@/content/cases";
 import { personId, site, websiteId } from "@/lib/site";
 
 const person = {
@@ -42,9 +43,7 @@ const structuredData = {
     {
       "@type": "ItemList",
       name: "Selected work",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "AI Sheets", url: `${site.url}/work/ai-sheets` },
-      ],
+      itemListElement: cases.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: `${site.url}/work/${c.slug}` })),
     },
   ],
 };
