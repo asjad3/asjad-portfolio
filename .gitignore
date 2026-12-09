@@ -15,3 +15,6 @@ out/
 .data/
 next-env.d.ts
 *.tsbuildinfo
+
+# resume build output (the published copy is public/resume.pdf)
+/resume/*.pdf

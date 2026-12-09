@@ -4,7 +4,7 @@
   --paper: #fbfbfa;
   --graphite: #1c1d1f;
   --lead: #4b4e54;
-  --pencil: #7c7f86;
+  --pencil: #70737a;
   --rule: #e3e3df;
 
   --sans: var(--font-sans), system-ui, sans-serif;
@@ -47,7 +47,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ───────── header ───────── */
 .top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
-.top .home { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; }
+.top .home { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 .top nav ul { list-style: none; display: flex; gap: 28px; }
 .top nav a { font-size: 16px; font-weight: 600; color: var(--lead); text-decoration: none; padding-block: 10px; }
 .top nav a:hover { color: var(--graphite); }
@@ -191,6 +191,11 @@ pre.code .k { color: var(--graphite); font-weight: 600; }
   .top nav ul { gap: 18px; }
   .top nav .optional { display: none; }
   .frame figcaption { flex-direction: column; gap: 2px; }
+}
+@media (max-width: 420px) {
+  .top-in { gap: 12px; }
+  .top nav ul { gap: 14px; }
+  .top nav .optional-xs { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

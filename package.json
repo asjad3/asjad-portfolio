@@ -6,7 +6,8 @@
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "resume": "cd resume && tectonic resume.tex && cp resume.pdf ../public/resume.pdf"
   },
   "dependencies": {
     "next": "^16.4.5",

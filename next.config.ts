@@ -12,8 +12,24 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // PostHog's API paths end in a slash
   skipTrailingSlashRedirect: true,
+  async headers() {
+    const security = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ];
+    const pdf = [{ key: "Content-Disposition", value: 'inline; filename="Hussain-Asjad-Abbas-Resume.pdf"' }];
+    return [
+      { source: "/:path*", headers: security },
+      { source: "/resume", headers: pdf },
+      { source: "/resume.pdf", headers: pdf },
+    ];
+  },
   async rewrites() {
     return [
+      // permalink for applications: /resume serves the PDF in place
+      { source: "/resume", destination: "/resume.pdf" },
       { source: "/ingest/static/:path*", destination: `https://${posthog}-assets.i.posthog.com/static/:path*` },
       { source: "/ingest/array/:path*", destination: `https://${posthog}-assets.i.posthog.com/array/:path*` },
       { source: "/ingest/:path*", destination: `https://${posthog}.i.posthog.com/:path*` },

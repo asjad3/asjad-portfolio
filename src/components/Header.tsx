@@ -13,8 +13,11 @@ export function Header() {
             <li>
               <Link href="/#work">Work</Link>
             </li>
-            <li>
+            <li className="optional-xs">
               <Link href="/#about">About</Link>
+            </li>
+            <li>
+              <a href={site.resume}>Resume</a>
             </li>
             <li className="optional">
               <a href={site.github}>GitHub</a>

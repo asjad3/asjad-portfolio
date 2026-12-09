@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://asjad.codes",
+  url: "https://www.asjad.codes",
   name: "Asjad Abbas",
   fullName: "Hussain Asjad Abbas",
   jobTitle: "Product Manager",
@@ -9,7 +9,8 @@ export const site = {
   email: "h.asjad.abbas@gmail.com",
   github: "https://github.com/asjad3",
   linkedin: "https://www.linkedin.com/in/hussain-asjad-abbas-5a5a6b353/",
-  updated: "2026-10-11",
+  updated: "2026-12-09",
+  resume: "/resume",
   description:
     "Asjad Abbas is a product manager at ImagineArt in Islamabad, Pakistan. He led AI Sheets and the AI Trip Planner, and builds open-source developer tools such as timefork.",
 } as const;

@@ -22,9 +22,12 @@ export function Footer() {
           <li>
             <a className="link" href={site.linkedin} rel="me">LinkedIn</a>
           </li>
+          <li>
+            <a className="link" href={site.resume}>Resume</a>
+          </li>
         </ul>
         <p>
-          Updated <time dateTime={site.updated}>October 2026</time>
+          Updated <time dateTime={site.updated}>December 2026</time>
         </p>
       </div>
     </footer>
