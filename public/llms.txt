@@ -11,7 +11,6 @@
 ## Selected work
 
 - [AI Sheets](https://www.asjad.codes/work/ai-sheets): The spreadsheet agent in Chatly. It builds multi-sheet workbooks with formulas, pivot tables and charts from a single prompt. Asjad was the feature lead from the first prototype to launch. Live at https://chatly.ai/agent/sheets
-- [Gallerist](https://www.asjad.codes/work/gallerist): A free browser tool for making Product Hunt gallery images from seven slide layouts, exported at 1270 × 760. https://galleristapp.vercel.app
 
 ## More projects
 
