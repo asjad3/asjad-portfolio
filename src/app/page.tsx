@@ -1,39 +1,19 @@
 import { JsonLd } from "@/components/JsonLd";
 import { Index } from "@/components/Index";
 import { cases } from "@/content/cases";
+import { person, website } from "@/lib/schema";
 import { personId, site, websiteId } from "@/lib/site";
 
-const person = {
-  "@type": "Person",
-  "@id": personId,
-  name: site.name,
-  alternateName: [site.fullName, "asjad3"],
-  givenName: "Asjad",
-  familyName: "Abbas",
-  jobTitle: site.jobTitle,
-  description: site.description,
-  url: site.url,
-  image: `${site.url}/og.png`,
-  email: `mailto:${site.email}`,
-  worksFor: {
-    "@type": "Organization",
-    name: site.company.name,
-    url: site.company.url,
-    parentOrganization: { "@type": "Organization", name: site.company.parent, url: "https://vyro.ai" },
-  },
-  sameAs: [site.github, site.linkedin],
-  knowsAbout: ["Product management", "AI products", "Spreadsheet agents", "Coding agents", "Rust", "TypeScript", "Next.js"],
-};
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": websiteId, url: site.url, name: site.name, inLanguage: "en", publisher: { "@id": personId } },
+    website,
     {
       "@type": "ProfilePage",
       "@id": `${site.url}/#profile`,
       url: site.url,
-      name: `${site.name}, Associate Product Manager at ImagineArt`,
+      name: `${site.name}, product manager and product engineer`,
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
       dateModified: site.updated,

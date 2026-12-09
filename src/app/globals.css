@@ -188,6 +188,9 @@ pre.code .c { color: var(--pencil); }
 @media (min-width: 720px) { .ba { grid-template-columns: 1fr 1fr; } }
 
 .quote { padding-left: 16px; border-left: 2px solid var(--rule); color: var(--lead); text-wrap: pretty; }
+.faq div + div { margin-top: 14px; }
+.faq dt { color: var(--graphite); font-weight: 600; }
+.faq dd { color: var(--lead); text-wrap: pretty; }
 .pr-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--pencil); }
 .cs-sec-body .pr-meta a { color: var(--graphite); }
 

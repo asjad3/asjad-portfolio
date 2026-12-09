@@ -1,10 +1,16 @@
 # Asjad Abbas — full text
 
-Updated December 2026. Source: https://www.asjad.codes
+Updated 9 December 2026. Source: https://www.asjad.codes
 
 ## Summary
 
-Asjad Abbas (full name Hussain Asjad Abbas) is an associate product manager at ImagineArt, a company owned by Vyro.ai. Since April 2026 he has led AI Sheets from the first prototype to launch, owned the AI Trip Planner, and run the launch of Campaign Director. He now runs the Imagine Computer skills library and ImagineAcademy. He writes product specs and still writes code.
+Asjad Abbas (full name Hussain Asjad Abbas) is a product manager and product engineer. Since April 2026 he has been an associate product manager at ImagineArt, a company owned by Vyro.ai. He writes the product spec and then helps build it. He took AI Sheets from a weekend prototype to launch, owned the AI Trip Planner end to end, ran the launch of Campaign Director, and runs the Imagine Computer skills library and the ImagineAcademy course model. Outside work he fixes bugs in open-source developer tools.
+
+He is open to product engineer and product manager roles, especially on AI products.
+
+Product skills: product specs and PRDs, zero-to-one AI features, LLM model evaluation and selection, vendor and build-versus-buy evaluation, pricing and plan limits, launches and influencer marketing, Google Ads, SEO and GEO, learning from user chat logs.
+
+Engineering skills: TypeScript, React, Next.js, Node.js, Python, FastAPI, Rust, PostgreSQL and pgvector, LLM agents, Model Context Protocol (MCP).
 
 Contact: h.asjad.abbas@gmail.com · GitHub https://github.com/asjad3 · LinkedIn https://www.linkedin.com/in/hussain-asjad-abbas-5a5a6b353/ · Resume https://www.asjad.codes/resume
 

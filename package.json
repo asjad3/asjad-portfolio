@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "resume": "cd resume && tectonic resume.tex && cp resume.pdf ../public/resume.pdf"
+    "resume": "cd resume && tectonic resume.tex && cp resume.pdf ../public/resume.pdf",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "next": "^16.4.5",

@@ -19,10 +19,15 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
       {
         "@type": "CreativeWork",
         "@id": `${url}#work`,
-        name: c.name,
+        name: `${c.name} case study`,
+        headline: c.name,
         description: c.lede,
         url,
-        author: { "@id": personId },
+        image: `${site.url}/og/${slug}.png`,
+        author: { "@type": "Person", "@id": personId, name: site.name, url: site.url },
+        creator: { "@id": personId },
+        isPartOf: { "@id": `${site.url}/#website` },
+        dateModified: site.updated,
         inLanguage: "en",
       },
       {
@@ -91,10 +96,10 @@ export function caseMetadata(slug: string) {
   const c = getCase(slug);
   const path = `/work/${slug}`;
   return {
-    title: c.name,
-    description: c.lede,
+    title: `${c.name} case study`,
+    description: `${c.lede} A case study by ${site.name}, product manager and product engineer.`,
     alternates: { canonical: path },
-    openGraph: { type: "article" as const, title: `${c.name} · ${site.name}`, description: c.lede, url: path, images: ["/og.png"] },
-    twitter: { card: "summary_large_image" as const, title: `${c.name} · ${site.name}`, description: c.lede, images: ["/og.png"] },
+    openGraph: { type: "article" as const, title: `${c.name} · ${site.name}`, description: c.lede, url: path, images: [`/og/${slug}.png`] },
+    twitter: { card: "summary_large_image" as const, title: `${c.name} · ${site.name}`, description: c.lede, images: [`/og/${slug}.png`] },
   };
 }
