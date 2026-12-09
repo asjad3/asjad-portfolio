@@ -33,7 +33,6 @@ function cellFor(li: HTMLLIElement): Cell {
   const n = rows.indexOf(li) + 1;
   const name = li.querySelector(".ix-name");
   const label = name?.textContent?.replace("↗", "").trim() ?? "";
-  if (name?.hasAttribute("data-egg")) return { ref: `B${n}`, formula: "=EASTEREGG()" };
   const href = name?.getAttribute("href");
   return { ref: `B${n}`, formula: href ? `=HYPERLINK("${href}", "${label}")` : label };
 }
@@ -105,7 +104,7 @@ export function Eggs() {
         if (document.documentElement.classList.contains("sheet")) toggleSheet(false);
         else if (main?.classList.contains("cs")) router.push("/");
       } else if ((e.key === "j" || e.key === "k") && main?.classList.contains("ix")) {
-        const links = Array.from(main.querySelectorAll<HTMLElement>(".ix-name[href], .ix-name[data-egg]"));
+        const links = Array.from(main.querySelectorAll<HTMLElement>(".ix-name[href]"));
         if (!links.length) return;
         const i = links.indexOf(document.activeElement as HTMLElement);
         const next = e.key === "j" ? Math.min(i + 1, links.length - 1) : i < 0 ? 0 : Math.max(i - 1, 0);
@@ -117,18 +116,9 @@ export function Eggs() {
       }
     }
 
-    function onClick(e: MouseEvent) {
-      const egg = (e.target as HTMLElement).closest<HTMLElement>("[data-egg]");
-      if (!egg) return;
-      if (egg.dataset.egg === "sheet") toggleSheet();
-      if (egg.dataset.egg === "keys") openKeys();
-    }
-
     window.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick);
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick);
     };
   }, [router, toggleSheet, openKeys]);
 

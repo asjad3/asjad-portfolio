@@ -59,7 +59,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ───────── home: one column index ─────────
    One size (15px). Hierarchy comes from weight and the three greys, never from size. */
-.ix { max-width: 800px; margin-inline: auto; padding: clamp(56px, 14vh, 128px) var(--pad) 64px; font-size: 15px; line-height: 1.6; }
+.ix { max-width: 800px; margin-inline: auto; padding: clamp(40px, 10vh, 96px) var(--pad) 56px; font-size: 15px; line-height: 1.6; }
 .ix h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.005em; }
 .ix-role { color: var(--pencil); }
 .ix-bio { margin-top: 18px; color: var(--lead); max-width: 36em; text-wrap: pretty; }
@@ -79,7 +79,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .ix-links a:hover, .ix-link:hover { text-decoration-color: currentColor; }
 
-.ix-group { margin-top: 56px; }
+.ix-group { margin-top: 44px; }
 .ix-group h2 { font-size: inherit; font-weight: 400; color: var(--pencil); margin-bottom: 10px; }
 .ix-group ul { list-style: none; }
 .ix-group li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 7px 0; transition: opacity 200ms ease-out; }
@@ -97,6 +97,13 @@ img { display: block; max-width: 100%; height: auto; }
 .ix-note { grid-column: 1 / -1; color: var(--pencil); text-wrap: pretty; }
 
 
+/* compact groups: name, note and date on one line */
+@media (min-width: 720px) {
+  .ix-group ul.compact li { grid-template-columns: 176px minmax(0, 1fr) auto; padding: 4px 0; }
+  .ix-group ul.compact .ix-note { grid-column: 2; grid-row: 1; }
+  .ix-group ul.compact .ix-meta { grid-column: 3; grid-row: 1; }
+}
+
 @media (min-width: 720px) {
   .ix-group { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: 24px; }
   /* the label stays in view while its rows scroll past */
@@ -111,7 +118,7 @@ img { display: block; max-width: 100%; height: auto; }
 .crumb { color: var(--pencil); text-decoration: none; transition: color 150ms ease-out; }
 .crumb:hover { color: var(--graphite); }
 .cs-crumb [aria-current] { color: var(--lead); }
-.cs-head { margin-top: 48px; }
+.cs-head { margin-top: 36px; }
 .cs-head h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.005em; width: fit-content; }
 .cs-lede { margin-top: 6px; color: var(--lead); max-width: 38em; text-wrap: pretty; }
 .cs-facts { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
@@ -119,7 +126,7 @@ img { display: block; max-width: 100%; height: auto; }
 .cs-facts dd { color: var(--graphite); }
 @media (min-width: 720px) { .cs-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-.cs-sec { margin-top: 56px; scroll-margin-top: 24px; }
+.cs-sec { margin-top: 44px; scroll-margin-top: 24px; }
 .cs-sec h2 { font-size: inherit; font-weight: 400; color: var(--pencil); margin-bottom: 8px; }
 .cs-sec-body > * + * { margin-top: 14px; }
 .cs-sec-body p, .cs-sec-body li { color: var(--lead); text-wrap: pretty; }
@@ -184,7 +191,7 @@ pre.code .c { color: var(--pencil); }
 .pr-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--pencil); }
 .cs-sec-body .pr-meta a { color: var(--graphite); }
 
-.cs-pager { margin-top: 88px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cs-pager { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cs-pg { text-decoration: none; color: var(--pencil); width: fit-content; transition: color 150ms ease-out; }
 .cs-pg:hover { color: var(--graphite); }
 .cs-pg-next { justify-self: end; text-align: right; }
@@ -223,7 +230,6 @@ pre.code .c { color: var(--pencil); }
 .course-actions { display: flex; gap: 4px; }
 
 /* ───────── easter eggs ───────── */
-.ix-egg { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 
 /* type “sheets”: the index as a workbook */
 .fx { position: fixed; inset: 0 0 auto 0; z-index: 40; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 var(--pad); font-size: 14px; background: var(--surface); border-bottom: 1px solid var(--rule); animation: fx-in 200ms ease-out; }
