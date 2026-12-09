@@ -12,9 +12,9 @@ export function Figure({ caption, wide, children }: { caption?: ReactNode; wide?
   );
 }
 
-export function Shot({ src, alt, caption, href }: { src: StaticImageData; alt: string; caption: string; href?: string }) {
+export function Shot({ src, alt }: { src: StaticImageData; alt: string }) {
   return (
-    <Figure wide caption={href ? <a className="link" href={href}>{caption}</a> : caption}>
+    <Figure wide>
       <div className="shot">
         <Image src={src} alt={alt} sizes="(max-width: 860px) 100vw, 800px" placeholder="blur" />
       </div>

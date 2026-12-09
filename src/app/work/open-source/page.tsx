@@ -4,14 +4,13 @@ import { BeforeAfter, Code } from "@/components/blocks";
 
 export const metadata: Metadata = caseMetadata("open-source");
 
-function PR({ repo, n, merged, diff }: { repo: string; n: number; merged: string; diff: string }) {
+function PR({ repo, n, merged }: { repo: string; n: number; merged: string }) {
   return (
     <p className="pr-meta">
       <a className="link" href={`https://github.com/${repo}/pull/${n}`}>
         {repo}#{n}
       </a>
-      <span>Merged {merged}</span>
-      <span>{diff}</span>
+      <span>{merged}</span>
     </p>
   );
 }
@@ -28,7 +27,7 @@ export default function Page() {
       ]}
     >
       <Section title="turborepo" id="turborepo">
-        <PR repo="vercel/turborepo" n={14979} merged="10 Nov 2026" diff="+179 −6" />
+        <PR repo="vercel/turborepo" n={14979} merged="10 Nov 2026" />
         <p>
           If a task listed an input outside the git repository, such as <code>$TURBO_ROOT$/../outside.txt</code>, Turborepo’s
           git hashing failed on that one path and dropped the whole package to a manual walk of the file tree. With{" "}
@@ -48,7 +47,7 @@ git hashing failed for AnchoredSystemPath("packages/app"):
       </Section>
 
       <Section title="markitdown" id="markitdown">
-        <PR repo="microsoft/markitdown" n={2266} merged="2 Sep 2026" diff="+104 −2" />
+        <PR repo="microsoft/markitdown" n={2266} merged="2 Sep 2026" />
         <p>
           The CSV converter joined cells with pipes and didn’t escape them. A pipe inside a value became a column the header
           never declared, and Markdown renderers drop the extra column, so data vanished without an error. A line break inside a
@@ -61,7 +60,7 @@ git hashing failed for AnchoredSystemPath("packages/app"):
           after={`| name | description |
 | --- | --- |
 | Widget | cheap \\| fast |`}
-          caption="The input is one row: Widget, “cheap | fast”. Before, “fast” disappears when rendered."
+          caption="Before, “fast” is lost when the table renders."
         />
         <p>
           I kept it narrow. Backslashes are left alone, because escaping them changes ordinary content like Windows paths with no
@@ -70,7 +69,7 @@ git hashing failed for AnchoredSystemPath("packages/app"):
       </Section>
 
       <Section title="Handy" id="handy">
-        <PR repo="cjpais/Handy" n={1838} merged="3 Aug 2026" diff="+85 −14" />
+        <PR repo="cjpais/Handy" n={1838} merged="3 Aug 2026" />
         <p>
           Handy is a speech-to-text app driven by one hotkey. When a microphone dropped mid-session, from a USB hiccup or an
           unplugged headset, the capture worker died and Handy stayed broken without saying so. The hotkey seemed to work and
@@ -84,17 +83,17 @@ git hashing failed for AnchoredSystemPath("packages/app"):
       </Section>
 
       <Section title="LlamaIndex" id="llama-index">
-        <PR repo="run-llama/llama_index" n={22555} merged="4 Aug 2026" diff="+17 −4" />
+        <PR repo="run-llama/llama_index" n={22555} merged="4 Aug 2026" />
         <p>
           Claude Opus 4.6 was listed with a 200,000-token context window in all three of LlamaIndex’s model tables. It has a
           million. Callers use that number to decide how much to send, so they were cutting context the model would have
           accepted. The neighbouring entries were already right, so it looked like an oversight.
         </p>
-        <BeforeAfter before={`"claude-opus-4-6": 200000,`} after={`"claude-opus-4-6": 1000000,`} caption="Fixed for the Anthropic, Vertex and Bedrock tables, with a test that fails on main" />
+        <BeforeAfter before={`"claude-opus-4-6": 200000,`} after={`"claude-opus-4-6": 1000000,`} />
       </Section>
 
       <Section title="models.dev" id="models-dev">
-        <PR repo="anomalyco/models.dev" n={3961} merged="3 Aug 2026" diff="+2 −10" />
+        <PR repo="anomalyco/models.dev" n={3961} merged="3 Aug 2026" />
         <p>
           Ten provider entries said newer Claude models accept <code>temperature</code>. They don’t: the API returns a 400.
           Eight of them inherited the right value from the base model and then overrode it back to true, so I removed the
@@ -104,7 +103,6 @@ git hashing failed for AnchoredSystemPath("packages/app"):
           before={`base_model = "anthropic/claude-opus-5"
 temperature = true`}
           after={`base_model = "anthropic/claude-opus-5"`}
-          caption="The base model already says false"
         />
         <p>
           The same sweep found a second problem I was less sure of. I left it out and offered a separate pull request, so this

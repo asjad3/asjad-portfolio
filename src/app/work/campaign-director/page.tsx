@@ -29,7 +29,6 @@ export default function Page() {
             { title: "Generate", note: "Checks cost before every run" },
             { title: "Review", note: "QC notes and a review MP4" },
           ]}
-          caption="One run, from brief to review cut"
         />
       </Section>
 
@@ -47,7 +46,7 @@ export default function Page() {
           I ran the launch. That meant settling the name, getting the landing page finished, and running the whole team through
           it before release with one short prompt. Then I ran the influencer launch: ten creator videos in May 2026.
         </p>
-        <Code caption="The prompt people paste into Codex">{`
+        <Code>{`
 Use @Computer Use / sub-agent swarms and this repo:
 https://github.com/Vyro-ai/imagine-campaign-director
 

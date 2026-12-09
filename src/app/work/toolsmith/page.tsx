@@ -37,7 +37,7 @@ export default function Page() {
           I picked a real gap to test it. Across 424 registered connectors there was nothing for earthquakes, USGS or seismic
           data, and the USGS catalogue needs no key. The task: were there any significant earthquakes this month?
         </p>
-        <Code caption="The recorded run, 19 September 2026. The last two calls use ids that didn’t exist when the turn started.">{`
+        <Code caption="Recorded 19 September 2026">{`
 listConnectors   → 0 matches for earthquake, usgs, seismic
 createConnector  → e5b4d2aa…
 createAction     → bacf5014…

@@ -22,7 +22,7 @@ export default function Page() {
           spreadsheet that runs in the browser. Every sheet comes back with seed data, live formulas, pivot tables and charts, and
           exports to Excel.
         </p>
-        <Shot src={sheets} alt="The AI Sheets page in Chatly: a prompt box in Sheets mode above a grid of workbook templates." caption="chatlyai.app/agent/sheets" href="https://chatlyai.app/agent/sheets" />
+        <Shot src={sheets} alt="The AI Sheets page in Chatly: a prompt box in Sheets mode above a grid of workbook templates." />
       </Section>
 
       <Section title="First week">
@@ -69,7 +69,7 @@ export default function Page() {
           A blank prompt box is a hard start, so the page opens on templates. Each one is a full prompt that names the sheets,
           the formulas and the formatting, so the first result is already good.
         </p>
-        <Quote caption="One of the ten launch templates">
+        <Quote>
           Create a KPI Dashboard spreadsheet with a top summary row of 6 metric cards (Revenue, Growth %, Customer Count, Churn,
           NPS, CAC), each showing current value vs target with color-coded conditional formatting. Below it, add a monthly data
           table feeding sparkline trend charts for each KPI.

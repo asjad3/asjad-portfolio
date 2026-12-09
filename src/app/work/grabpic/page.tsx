@@ -39,7 +39,7 @@ export default function Page() {
           identities stable as more photos arrive, with no separate clustering job, and cosine indexes in Postgres keep the
           lookup fast.
         </p>
-        <Code caption="Assigning a face to an identity">{`
+        <Code>{`
 for each face F in the image:
   (nearest, sim) = closest identity centre to F
   if sim >= MATCH_THRESHOLD:
