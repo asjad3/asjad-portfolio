@@ -1,12 +1,19 @@
 # Asjad Abbas
 
-> Asjad Abbas (Hussain Asjad Abbas) is an associate product manager at ImagineArt. He led AI Sheets and the AI Trip Planner, ran the launch of Campaign Director, grew the Imagine Computer skills library, and contributes to open-source developer tools.
+> Asjad Abbas (Hussain Asjad Abbas) is a product manager and product engineer. He is an associate product manager at ImagineArt (Vyro.ai) who writes the spec and then helps build it. He took AI Sheets from a weekend prototype to launch, owned the AI Trip Planner end to end, grew the Imagine Computer skills library to 195 skills, and has fixes merged in Turborepo, MarkItDown and LlamaIndex. He is open to product engineer and product manager roles on AI products.
 
 - Website: https://www.asjad.codes
 - Email: h.asjad.abbas@gmail.com
 - GitHub: https://github.com/asjad3
 - LinkedIn: https://www.linkedin.com/in/hussain-asjad-abbas-5a5a6b353/
 - Resume (PDF): https://www.asjad.codes/resume
+- About, skills and FAQ: https://www.asjad.codes/about
+
+## Good fit for
+
+- Product engineer roles: builds features in TypeScript, React, Next.js, Node.js and Python, and has contributed Rust to Turborepo.
+- Product manager and AI product manager roles: zero-to-one AI features, model and vendor evaluation, pricing and plan limits, launches, Google Ads and SEO/GEO.
+- Teams that want one person to write the spec and help build it.
 
 ## Case studies
 

@@ -30,15 +30,17 @@ export function Index() {
         <h1>{site.name}</h1>
         <p className="ix-role">Associate product manager at ImagineArt</p>
         <p className="ix-bio">
-          I write the spec and then help build it. Since April 2026 I’ve taken AI Sheets from prototype to launch, grown the Imagine
-          Computer skills library to 195 skills, and shipped ImagineAcademy’s course model. Outside work I fix things in open-source
-          developer tools.
+          I’m a product manager who also writes the code: I write the spec and then help build it. Since April 2026 I’ve taken AI
+          Sheets from prototype to launch, grown the Imagine Computer skills library to 195 skills, and shipped ImagineAcademy’s
+          course model. Outside work I fix things in open-source developer tools. I’m open to product engineer and product manager
+          roles.
         </p>
         <p className="ix-links">
           <CopyEmail email={site.email} />
           <a href={site.github} rel="me">GitHub</a>
           <a href={site.linkedin} rel="me">LinkedIn</a>
           <a href={site.resume}>Resume</a>
+          <Link href="/about">About</Link>
         </p>
       </header>
 
