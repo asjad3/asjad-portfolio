@@ -14,6 +14,7 @@
   --pad: clamp(20px, 5vw, 56px);
   --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
   --surface: #fff;
+  --sketch: var(--graphite);
   color-scheme: light dark;
 }
 /* dark: the same paper and graphite, swapped; the greys are re-mixed to keep AA contrast */
@@ -25,6 +26,7 @@
     --pencil: #92959c;
     --rule: #34363a;
     --surface: #222326;
+    --sketch: var(--lead);
   }
 }
 
@@ -39,6 +41,22 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+/* Grain: fractal noise from an inline SVG, tiled behind everything. One flat colour underneath, no image request. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+@media (prefers-color-scheme: dark) { body::before { opacity: 0.09; mix-blend-mode: screen; } }
+
+/* Pencil sketches: the file is only an alpha channel, so the lines take the page's own ink colour in both themes. */
+.sketch { display: block; background: var(--sketch); -webkit-mask: var(--src) left center / contain no-repeat; mask: var(--src) left center / contain no-repeat; }
+
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--graphite); color: var(--paper); }
@@ -121,6 +139,8 @@ img { display: block; max-width: 100%; height: auto; }
 .cs-head { margin-top: 36px; }
 .cs-head h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.005em; width: fit-content; }
 .cs-lede { margin-top: 6px; color: var(--lead); max-width: 38em; text-wrap: pretty; }
+.cs-cover { height: 220px; margin-top: 32px; }
+@media (max-width: 719px) { .cs-cover { height: 150px; } }
 .cs-facts { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
 .cs-facts dt { color: var(--pencil); }
 .cs-facts dd { color: var(--graphite); }
@@ -300,8 +320,8 @@ pre.code .ln-fold > .ln { overflow: hidden; min-height: 0; }
 /* hover cards on the index */
 .peek { position: fixed; left: 0; top: 0; z-index: 30; width: 240px; aspect-ratio: 1200 / 630; border-radius: 8px; overflow: hidden; pointer-events: none; background: var(--surface); box-shadow: 0 0 0 1px var(--rule), 0 12px 32px -8px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.06); opacity: 0; transform: scale(0.94); filter: blur(3px); transition: opacity 180ms ease-out, filter 180ms ease-out, transform 220ms var(--ease); }
 .peek.on { opacity: 1; transform: none; filter: none; }
-.peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 160ms ease-out; }
-.peek img.on { opacity: 1; }
+.peek .sketch { position: absolute; inset: 16px 20px; -webkit-mask-position: center; mask-position: center; opacity: 0; transition: opacity 160ms ease-out; }
+.peek .sketch.on { opacity: 1; }
 html.sheet .peek { display: none; }
 
 /* sections, as lines at the window's edge */
