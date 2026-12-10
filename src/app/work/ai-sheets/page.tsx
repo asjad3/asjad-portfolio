@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseStudy, Section, caseMetadata } from "@/components/CaseStudy";
-import { Quote, Shot, Timeline } from "@/components/blocks";
+import { Figure, Quote, Shot, Timeline } from "@/components/blocks";
+import { SheetDemo } from "@/components/demos";
 import sheets from "@/assets/shots/chatly-sheets.webp";
 
 export const metadata: Metadata = caseMetadata("ai-sheets");
@@ -23,6 +24,9 @@ export default function Page() {
           exports to Excel.
         </p>
         <Shot src={sheets} alt="The AI Sheets page in Chatly: a prompt box in Sheets mode above a grid of workbook templates." />
+        <Figure caption="Simplified. The real feature builds several sheets, pivots and charts.">
+          <SheetDemo />
+        </Figure>
       </Section>
 
       <Section title="First week">

@@ -3,6 +3,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { getCase } from "@/content/cases";
 import { personId, site } from "@/lib/site";
 import { JsonLd } from "./JsonLd";
+import { SectionTicks } from "./SectionTicks";
 
 type Fact = { label: string; value: ReactNode };
 
@@ -66,6 +67,7 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
         </header>
 
         <article className="cs-body" style={{ ["--i" as string]: 3 }}>{children}</article>
+        <SectionTicks />
 
         <nav className="cs-pager" aria-label="More work" style={{ ["--i" as string]: 4 }}>
           <Link href={`/work/${c.prev.slug}`} rel="prev" className="cs-pg">

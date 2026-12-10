@@ -1,5 +1,7 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { BeforeAfter as Switch } from "./Diff";
+import { ZoomShot } from "./Zoom";
 
 // Figures for the case studies. Plain HTML and CSS, in the page's own greys.
 
@@ -12,12 +14,11 @@ export function Figure({ caption, wide, children }: { caption?: ReactNode; wide?
   );
 }
 
+/** A screenshot. Click it to see it at full size. */
 export function Shot({ src, alt }: { src: StaticImageData; alt: string }) {
   return (
     <Figure wide>
-      <div className="shot">
-        <Image src={src} alt={alt} sizes="(max-width: 860px) 100vw, 800px" placeholder="blur" />
-      </div>
+      <ZoomShot src={src} alt={alt} />
     </Figure>
   );
 }
@@ -100,24 +101,21 @@ export function Bars({
   );
 }
 
-/** Two short code samples side by side: what it did, what it does now. */
-export function BeforeAfter({ before, after, caption }: { before: string; after: string; caption?: ReactNode }) {
+/** What the code did and what it does now, as one block with a switch. */
+export function BeforeAfter({
+  before,
+  after,
+  preview,
+  caption,
+}: {
+  before: string;
+  after: string;
+  preview?: { before: ReactNode; after: ReactNode };
+  caption?: ReactNode;
+}) {
   return (
-    <Figure caption={caption} wide>
-      <div className="ba">
-        <div>
-          <span className="ba-h">Before</span>
-          <pre className="code" tabIndex={0}>
-            <code>{before.trim()}</code>
-          </pre>
-        </div>
-        <div>
-          <span className="ba-h">After</span>
-          <pre className="code" tabIndex={0}>
-            <code>{after.trim()}</code>
-          </pre>
-        </div>
-      </div>
+    <Figure caption={caption} wide={!!preview}>
+      <Switch before={before} after={after} preview={preview} />
     </Figure>
   );
 }

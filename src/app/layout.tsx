@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { CommandMenu } from "@/components/CommandMenu";
 import { Eggs } from "@/components/Eggs";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {children}
         <Eggs />
+        <CommandMenu />
       </body>
     </html>
   );
