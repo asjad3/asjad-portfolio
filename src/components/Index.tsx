@@ -17,7 +17,7 @@ function Name({ row }: { row: Row }) {
   // a case study: its name morphs into the page title on the way in
   const slug = row.href.startsWith("/work/") && !row.href.includes("#") ? row.href.slice(6) : null;
   const link = (
-    <Link className="ix-name ix-link" href={row.href} data-peek={slug ? `/peek/${slug}.webp` : undefined}>
+    <Link className="ix-name ix-link" href={row.href} data-peek={slug ?? undefined}>
       {row.name}
     </Link>
   );
@@ -26,7 +26,7 @@ function Name({ row }: { row: Row }) {
 
 // the case studies linked from the index, for the hover cards
 const peeks = groups.flatMap((g) =>
-  g.rows.flatMap((r) => (r.href?.startsWith("/work/") && !r.href.includes("#") ? [`/peek/${r.href.slice(6)}.webp`] : [])),
+  g.rows.flatMap((r) => (r.href?.startsWith("/work/") && !r.href.includes("#") ? [r.href.slice(6)] : [])),
 );
 
 export function Index() {
@@ -64,7 +64,7 @@ export function Index() {
           </ul>
         </section>
       ))}
-      <Peek srcs={peeks} />
+      <Peek slugs={peeks} />
     </main>
   );
 }

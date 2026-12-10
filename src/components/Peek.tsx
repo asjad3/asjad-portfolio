@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Hovering a case study on the index shows its card beside the cursor. The card trails the pointer a little
  * (a lerp, not a spring library) so it reads as attached rather than glued. Mouse only: touch gets the plain list.
- * The images load on the first hover, not with the page.
+ * Each card is the case study's pencil sketch. The sketches load on the first hover, not with the page.
  */
-export function Peek({ srcs }: { srcs: string[] }) {
+export function Peek({ slugs }: { slugs: string[] }) {
   const box = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -85,8 +85,8 @@ export function Peek({ srcs }: { srcs: string[] }) {
   return (
     <div ref={box} className={active ? "peek on" : "peek"} aria-hidden="true">
       {armed
-        ? srcs.map((s) => (
-            <img key={s} src={s} alt="" width={480} height={252} decoding="async" className={s === active ? "on" : undefined} />
+        ? slugs.map((s) => (
+            <span key={s} className={s === active ? "sketch on" : "sketch"} style={{ ["--src" as string]: `url(/sketch/${s}.webp)` }} />
           ))
         : null}
     </div>

@@ -56,7 +56,8 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
             <h1>{c.name}</h1>
           </ViewTransition>
           <p className="cs-lede" style={{ ["--i" as string]: 1 }}>{c.lede}</p>
-          <dl className="cs-facts" style={{ ["--i" as string]: 2 }}>
+          <span className="sketch cs-cover" aria-hidden="true" style={{ ["--i" as string]: 2, ["--src" as string]: `url(/sketch/${slug}.webp)` }} />
+          <dl className="cs-facts" style={{ ["--i" as string]: 3 }}>
             {facts.map((f) => (
               <div key={f.label}>
                 <dt>{f.label}</dt>
@@ -66,10 +67,10 @@ export function CaseStudy({ slug, facts, children }: { slug: string; facts: Fact
           </dl>
         </header>
 
-        <article className="cs-body" style={{ ["--i" as string]: 3 }}>{children}</article>
+        <article className="cs-body" style={{ ["--i" as string]: 4 }}>{children}</article>
         <SectionTicks />
 
-        <nav className="cs-pager" aria-label="More work" style={{ ["--i" as string]: 4 }}>
+        <nav className="cs-pager" aria-label="More work" style={{ ["--i" as string]: 5 }}>
           <Link href={`/work/${c.prev.slug}`} rel="prev" className="cs-pg">
             ← {c.prev.name}
           </Link>
