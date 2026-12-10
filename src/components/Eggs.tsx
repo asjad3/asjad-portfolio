@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 /*
  * Everything hidden on the site lives here:
- *   ?        the shortcut sheet
+ *   ?        the shortcut sheet (⌘K, the search, lives in CommandMenu)
  *   j / k    walk the rows on the index
  *   ← / →    previous and next case study
  *   Esc      back to the index from a case study
@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const SHORTCUTS: [string[], string][] = [
   [["?"], "Show this list"],
+  [["⌘", "K"], "Search the site"],
   [["J", "K"], "Next and previous row"],
   [["←", "→"], "Previous and next case study"],
   [["Esc"], "Back to the index"],

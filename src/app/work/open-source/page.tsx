@@ -15,6 +15,34 @@ function PR({ repo, n, merged }: { repo: string; n: number; merged: string }) {
   );
 }
 
+/** The table as a Markdown renderer shows it. Before the fix the third cell has no column, so “fast” is dropped. */
+function MdTable({ lost }: { lost?: boolean }) {
+  return (
+    <table className="md-table">
+      <thead>
+        <tr>
+          <th>name</th>
+          <th>description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Widget</td>
+          <td>
+            {lost ? (
+              <>
+                cheap <del>fast</del>
+              </>
+            ) : (
+              "cheap | fast"
+            )}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  );
+}
+
 export default function Page() {
   return (
     <CaseStudy
@@ -60,7 +88,7 @@ git hashing failed for AnchoredSystemPath("packages/app"):
           after={`| name | description |
 | --- | --- |
 | Widget | cheap \\| fast |`}
-          caption="Before, “fast” is lost when the table renders."
+          preview={{ before: <MdTable lost />, after: <MdTable /> }}
         />
         <p>
           I kept it narrow. Backslashes are left alone, because escaping them changes ordinary content like Windows paths with no

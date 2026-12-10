@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { groups, type Row } from "@/content/index";
 import { CopyEmail } from "@/components/CopyEmail";
+import { Peek } from "@/components/Peek";
 import { site } from "@/lib/site";
 
 function Name({ row }: { row: Row }) {
@@ -16,12 +17,17 @@ function Name({ row }: { row: Row }) {
   // a case study: its name morphs into the page title on the way in
   const slug = row.href.startsWith("/work/") && !row.href.includes("#") ? row.href.slice(6) : null;
   const link = (
-    <Link className="ix-name ix-link" href={row.href}>
+    <Link className="ix-name ix-link" href={row.href} data-peek={slug ? `/peek/${slug}.webp` : undefined}>
       {row.name}
     </Link>
   );
   return slug ? <ViewTransition name={`title-${slug}`}>{link}</ViewTransition> : link;
 }
+
+// the case studies linked from the index, for the hover cards
+const peeks = groups.flatMap((g) =>
+  g.rows.flatMap((r) => (r.href?.startsWith("/work/") && !r.href.includes("#") ? [`/peek/${r.href.slice(6)}.webp`] : [])),
+);
 
 export function Index() {
   return (
@@ -58,7 +64,7 @@ export function Index() {
           </ul>
         </section>
       ))}
-
+      <Peek srcs={peeks} />
     </main>
   );
 }

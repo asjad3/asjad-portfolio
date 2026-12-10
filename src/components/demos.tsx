@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 /* ───────── Skills: the slash menu, names and a tag only ───────── */
 
@@ -121,6 +121,176 @@ export function CourseDemo() {
             Reset
           </button>
         </span>
+      </div>
+    </div>
+  );
+}
+
+/* ───────── AI Sheets: a small workbook with real formulas ───────── */
+
+const PROMPT = "A yearly budget for a three-person team";
+const BUDGET: [string, number, number][] = [
+  ["Rent", 1200, 12],
+  ["Software", 180, 12],
+  ["Food", 900, 12],
+  ["Travel", 300, 4],
+  ["Equipment", 1500, 1],
+];
+const COLS = ["A", "B", "C", "D", "E"];
+const fmt = (n: number) => n.toLocaleString("en-US");
+
+/** A number that briefly highlights when it changes, so an edit shows what it touched. */
+function Out({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const last = useRef(value);
+  useEffect(() => {
+    if (last.current === value) return;
+    last.current = value;
+    if (document.documentElement.classList.contains("motion"))
+      ref.current?.animate([{ backgroundColor: "var(--rule)" }, { backgroundColor: "transparent" }], { duration: 700, easing: "ease-out" });
+  }, [value]);
+  return (
+    <span className="v" ref={ref}>
+      {fmt(value)}
+    </span>
+  );
+}
+
+export function SheetDemo() {
+  const [rows, setRows] = useState(BUDGET);
+  const [typed, setTyped] = useState(PROMPT.length);
+  const [built, setBuilt] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [cell, setCell] = useState({ ref: "D7", f: "=SUM(D2:D6)" });
+  const root = useRef<HTMLDivElement>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const totals = rows.map(([, m, n]) => m * n);
+  const sum = totals.reduce((a, b) => a + b, 0);
+
+  const build = useCallback(() => {
+    timers.current.forEach(clearTimeout);
+    if (!document.documentElement.classList.contains("motion")) return;
+    setBusy(true);
+    setBuilt(false);
+    setTyped(0);
+    const step = 24;
+    for (let i = 1; i <= PROMPT.length; i++) timers.current.push(setTimeout(() => setTyped(i), i * step));
+    timers.current.push(setTimeout(() => setBuilt(true), PROMPT.length * step + 220));
+    // the cells' own transition delays do the stagger; this only re-enables the button when they're done
+    timers.current.push(setTimeout(() => setBusy(false), PROMPT.length * step + 220 + 30 * 38 + 300));
+  }, []);
+
+  // plays once, the first time it scrolls into view
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    // without motion (or before JS) the sheet is simply there, filled in
+    if (!document.documentElement.classList.contains("motion")) return setBuilt(true);
+    setTyped(0);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        build();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    const t = timers.current;
+    return () => {
+      io.disconnect();
+      t.forEach(clearTimeout);
+    };
+  }, [build]);
+
+  let n = 0; // reveal order, left to right and top to bottom, the way the agent writes a sheet
+  const d = () => ({ ["--d" as string]: `${n++ * 38}ms` });
+  const pick = (ref: string, f: string) => () => setCell({ ref, f });
+  const sel = (ref: string, base = "") => (cell.ref === ref ? `${base} sel` : base) || undefined;
+
+  return (
+    <div className="demo sheetd" ref={root}>
+      <div className="sheetd-ask">
+        <p className={typed < PROMPT.length || busy ? "typing" : undefined}>{PROMPT.slice(0, typed)}</p>
+        <button type="button" onClick={build} disabled={busy}>
+          Build
+        </button>
+      </div>
+      <div className="sheetd-fx" aria-live="polite">
+        <span>{cell.ref}</span>
+        <span>{cell.f}</span>
+      </div>
+      <div className="sheetd-scroll">
+        <table className={built ? "sheetd-grid built" : "sheetd-grid"}>
+          <thead>
+            <tr>
+              <th aria-hidden="true" />
+              {COLS.map((c) => (
+                <th key={c} scope="col">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              {["Item", "Monthly", "Months", "Total", "Share"].map((h, i) => (
+                <td key={h} className={sel(`${COLS[i]}1`, i > 0 && i < 4 ? "hd num" : "hd")} style={d()} onClick={pick(`${COLS[i]}1`, h)}>
+                  <span className="v">{h}</span>
+                </td>
+              ))}
+            </tr>
+            {rows.map(([name, m, months], r) => {
+              const row = r + 2;
+              return (
+                <tr key={name}>
+                  <th scope="row">{row}</th>
+                  <td className={sel(`A${row}`)} style={d()} onClick={pick(`A${row}`, name)}>
+                    <span className="v">{name}</span>
+                  </td>
+                  {[m, months].map((val, c) => (
+                    <td key={c} className={sel(`${COLS[c + 1]}${row}`, "num")} style={d()}>
+                      <input
+                        className="v"
+                        inputMode="numeric"
+                        aria-label={`${name}, ${c ? "months" : "monthly"}`}
+                        value={val}
+                        onFocus={(e) => setCell({ ref: `${COLS[c + 1]}${row}`, f: e.currentTarget.value })}
+                        onChange={(e) => {
+                          const v = Math.min(Number(e.target.value.replace(/\D/g, "")) || 0, 9_999_999);
+                          setRows((rs) => rs.map((x, k) => (k === r ? (c ? [x[0], x[1], v] : [x[0], v, x[2]]) : x)));
+                          setCell({ ref: `${COLS[c + 1]}${row}`, f: String(v) });
+                        }}
+                      />
+                    </td>
+                  ))}
+                  <td className={sel(`D${row}`, "num")} style={d()} onClick={pick(`D${row}`, `=B${row}*C${row}`)}>
+                    <Out value={totals[r]} />
+                  </td>
+                  <td className={sel(`E${row}`)} style={d()} onClick={pick(`E${row}`, `=D${row}/D7`)}>
+                    <span className="v sheetd-share">
+                      <i style={{ ["--w" as string]: `${sum ? (totals[r] / sum) * 100 : 0}%` }} />
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+            <tr className="sheetd-total">
+              <th scope="row">7</th>
+              <td className={sel("A7")} style={d()} onClick={pick("A7", "Total")}>
+                <span className="v">Total</span>
+              </td>
+              <td />
+              <td />
+              <td className={sel("D7", "num")} style={d()} onClick={pick("D7", "=SUM(D2:D6)")}>
+                <Out value={sum} />
+              </td>
+              <td />
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   );
