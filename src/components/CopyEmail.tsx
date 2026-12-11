@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 /** "Email" copies the address and says so in place. Modified clicks, and no-JS visitors, still get the mailto link. */
 export function CopyEmail({ email }: { email: string }) {
@@ -20,6 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
           navigator.clipboard.writeText(email).then(
             () => {
               setDone(true);
+              track("email_copied", { from: "page" });
               clearTimeout(timer.current);
               timer.current = setTimeout(() => setDone(false), 1600);
             },

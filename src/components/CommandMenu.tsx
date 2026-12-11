@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cases } from "@/content/cases";
 import { site } from "@/lib/site";
+import { track } from "@/lib/track";
 
 /** ⌘K (Ctrl K elsewhere): every page and the few things people come here to do, in one list. */
 
@@ -52,6 +53,7 @@ export function CommandMenu() {
     list.current?.offsetHeight;
     if (list.current) list.current.style.transition = "";
     input.current?.focus();
+    track("search_opened");
   };
   const close = () => dialog.current?.open && dialog.current.close();
 
@@ -79,10 +81,12 @@ export function CommandMenu() {
 
   function run(item: Item | undefined) {
     if (!item) return;
+    track("search_used", { item: item.label, query: q.trim() });
     if (item.run === "copy") {
       navigator.clipboard?.writeText(site.email).then(
         () => {
           setCopied(true);
+          track("email_copied", { from: "search" });
           setTimeout(close, 700);
         },
         () => (location.href = `mailto:${site.email}`),

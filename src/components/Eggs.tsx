@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "@/lib/track";
 
 /*
  * Everything hidden on the site lives here:
@@ -51,6 +52,7 @@ export function Eggs() {
     if (!document.querySelector(".ix")) return;
     setSheet((s) => {
       const next = on ?? !s;
+      if (next && !s) track("egg_found", { egg: "sheets" });
       document.documentElement.classList.toggle("sheet", next);
       return next;
     });
@@ -58,7 +60,10 @@ export function Eggs() {
 
   const openKeys = useCallback(() => {
     const d = dialog.current;
-    if (d && !d.open) d.showModal();
+    if (d && !d.open) {
+      d.showModal();
+      track("egg_found", { egg: "shortcuts" });
+    }
   }, []);
 
   // The staggered enter is for the first load only. After a client navigation the view transition does that job.
